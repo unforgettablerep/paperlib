@@ -1,0 +1,110 @@
+"""Self checks (about ten seconds on a CPU):  python tests/test_carrymamba.py"""
+import math
+import os
+import sys
+
+import torch
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from carrymamba import mamba3
+from carrymamba.model import CarryMamba, SeasonalState, pairwise_delay
+
+
+def test_kernel():
+    """The C++ scan and the closed form are the same function with the same gradients, in every mode."""
+    if mamba3.KERNEL is None:
+        print("no C++ kernel (g++ missing or switched off): the closed form is used everywhere")
+        return
+    for mode in ("full", "norot", "static"):
+        torch.manual_seed(0)
+        mixer = mamba3.Mamba3Mixer(32, d_state=8, expand=2, mode=mode)
+        u = torch.randn(6, 12, 32)
+        results = []
+        for kernel in (mamba3.KERNEL, None):
+            keep, mamba3.KERNEL = mamba3.KERNEL, kernel
+            v = u.clone().requires_grad_()
+            y = mixer(v)
+            mixer.zero_grad()
+            (y * torch.linspace(-1, 1, y.numel()).view_as(y)).sum().backward()
+            results.append([y.detach(), v.grad] + [p.grad.clone() for p in mixer.parameters() if p.grad is not None])
+            mamba3.KERNEL = keep
+        worst = max((a - b).abs().max().item() / (b.abs().max().item() + 1e-6) for a, b in zip(*results))
+        assert worst < 1e-4, (mode, worst)
+
+
+def test_seasonal_state():
+    """The state read at an origin equals a plain recursion over everything before that origin."""
+    d = torch.randn(400, 3)
+    state = SeasonalState(3, 24, ((1, 3), (7, 2)), 2)
+    state.scan(d)
+    for origin in (0, 5, 100, 301):
+        t = origin + torch.arange(60)
+        read = state.read(t[None], torch.tensor([[origin]]))
+        for j, (period, tau) in enumerate(((24, 3), (168, 2))):
+            for k in (0, 7, 30, 59):
+                e = torch.zeros(3)
+                for s in range(int(t[k]) % period, origin, period):
+                    e = e + (d[s] - e) / tau
+                assert torch.allclose(read[j, 0, k], e, atol=1e-5)
+
+
+def series(n=2000, n_vars=4):
+    t = torch.arange(n)
+    torch.manual_seed(0)
+    return torch.sin(2 * math.pi * t[:, None] / 24 + torch.arange(n_vars)) + 0.3 * torch.randn(n, n_vars)
+
+
+def test_causality():
+    """Nothing after the forecast origin changes the forecast, also with the state that is never reset."""
+    x = series()
+    for selector in ("mlp", "mamba"):
+        torch.manual_seed(0)
+        model = CarryMamba(96, 48, 4, 24, stateful=True, selector=selector, correction=True, n_states=3, rank=2,
+                           n_clock=2, n_groups=4 if selector == "mamba" else 0).identify(x, 1400)
+        with torch.no_grad():
+            for p in model.parameters():
+                p += 0.02 * torch.randn_like(p)
+        start = torch.tensor([1500, 1700])
+        window = torch.stack([x[s: s + 96] for s in start])
+        first = model(window, start)
+        changed = x.clone()
+        changed[1700 + 96:] = 5
+        model.observe(changed, torch.arange(len(x)))
+        assert torch.equal(first, model(window, start))
+        changed[1690] = 5                                                # the past does change it
+        model.observe(changed, torch.arange(len(x)))
+        assert not torch.equal(first[1], model(window, start)[1])
+
+
+def test_delay():
+    """Known propagation delays are found."""
+    torch.manual_seed(0)
+    source = torch.randn(5000).cumsum(0)
+    source = source - torch.nn.functional.avg_pool1d(source[None], 101, 1, 50)[0]
+    x = torch.stack([source[20 - k: 4900 - k] for k in (0, 3, 9)], 1) + 0.1 * torch.randn(4880, 3)
+    assert pairwise_delay(x, 24)[1:, 0].tolist() == [3, 9]
+
+
+def test_backends():
+    """The whole model gives the same forecast with and without the C++ kernel."""
+    if mamba3.KERNEL is None:
+        return
+    x = series()
+    torch.manual_seed(0)
+    model = CarryMamba(96, 96, 4, 24, selector="mamba", correction=True, d_model=32).identify(x, 1400)
+    with torch.no_grad():
+        for p in model.parameters():
+            p += 0.02 * torch.randn_like(p)
+    window, start = x[None, 1500:1596], torch.tensor([1500])
+    first = model(window, start)
+    keep, mamba3.KERNEL = mamba3.KERNEL, None
+    second = model(window, start)
+    mamba3.KERNEL = keep
+    assert torch.allclose(first, second, atol=1e-4)
+
+
+if __name__ == "__main__":
+    for name, function in list(globals().items()):
+        if name.startswith("test_"):
+            function()
+            print("ok", name)
