@@ -43,6 +43,13 @@
 {"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6251, "mae": 0.5732, "val_mae": 0.8297, "epoch": 5, "params": 50538, "seconds": 81}
 {"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6115, "mae": 0.5706, "val_mae": 0.8256, "epoch": 4, "params": 50538, "seconds": 71}
 {"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.6165, "mae": 0.5701, "val_mae": 0.8159, "epoch": 3, "params": 50538, "seconds": 110}
+{"variant": "时滞由窗口选择", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1693, "mae": 0.275, "val_mae": 0.3859, "epoch": 7, "params": 7414, "seconds": 85}
+{"variant": "时滞由窗口选择", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4082, "mae": 0.4443, "val_mae": 0.6405, "epoch": 7, "params": 9718, "seconds": 107}
+{"variant": "时滞由窗口选择", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6051, "mae": 0.5671, "val_mae": 0.8294, "epoch": 7, "params": 14326, "seconds": 126}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1565, "mae": 0.263, "val_mae": 0.3706, "epoch": 7, "params": 11836, "seconds": 97}
+{"variant": "选择时滞，互相关不清零 †", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1686, "mae": 0.2747, "val_mae": 0.386, "epoch": 7, "params": 7414, "seconds": 102}
+{"variant": "选择时滞，互相关不清零 †", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4097, "mae": 0.4452, "val_mae": 0.6396, "epoch": 7, "params": 9718, "seconds": 118}
+{"variant": "选择时滞，互相关不清零 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6066, "mae": 0.5681, "val_mae": 0.8264, "epoch": 7, "params": 14326, "seconds": 160}
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1842, "mae": 0.2898, "val_mae": 0.4116, "epoch": 7, "params": 1127220, "seconds": 278}
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1932, "mae": 0.2963, "val_mae": 0.4242, "epoch": 7, "params": 1127220, "seconds": 300}
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.1846, "mae": 0.2899, "val_mae": 0.4106, "epoch": 5, "params": 1127220, "seconds": 298}
@@ -52,3 +59,15 @@
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.7426, "mae": 0.6229, "val_mae": 0.8981, "epoch": 3, "params": 1737420, "seconds": 301}
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.737, "mae": 0.622, "val_mae": 0.8903, "epoch": 3, "params": 1737420, "seconds": 324}
 {"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.7421, "mae": 0.6201, "val_mae": 0.8942, "epoch": 7, "params": 1737420, "seconds": 434}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.556706180832665, "mae": 0.5181638980453794, "val_mae": 0.744654816505618, "epoch": 7, "params": 38013, "seconds": 50}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.5514319597633582, "mae": 0.5158897951614004, "val_mae": 0.7481745519585707, "epoch": 7, "params": 38013, "seconds": 53}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.5561804231715334, "mae": 0.5200943576642045, "val_mae": 0.753254412548466, "epoch": 3, "params": 38013, "seconds": 43}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.24760405176180642, "mae": 0.33102317959611754, "val_mae": 0.47433771192713936, "epoch": 7, "params": 8385, "seconds": 19}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.24547199051500806, "mae": 0.3280508612212793, "val_mae": 0.47551869783260103, "epoch": 10, "params": 8385, "seconds": 18}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.2456439507435722, "mae": 0.3282327842375817, "val_mae": 0.47302069731046, "epoch": 9, "params": 8385, "seconds": 22}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.5414047986806708, "mae": 0.5127951192205447, "val_mae": 0.7348610799459321, "epoch": 7, "params": 16413, "seconds": 24}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.538781805392172, "mae": 0.510985071347016, "val_mae": 0.734411933749762, "epoch": 8, "params": 16413, "seconds": 26}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.5372977351297971, "mae": 0.5094313461548348, "val_mae": 0.7351718088065706, "epoch": 10, "params": 16413, "seconds": 27}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.785286624738035, "mae": 0.6428265721463254, "val_mae": 0.922387271482086, "epoch": 7, "params": 35061, "seconds": 38}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.7834661331092195, "mae": 0.6422479133262191, "val_mae": 0.9240265980469131, "epoch": 5, "params": 35061, "seconds": 38}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.7791263887137828, "mae": 0.6417931865217669, "val_mae": 0.9200987613088207, "epoch": 3, "params": 35061, "seconds": 33}

@@ -8,6 +8,8 @@ Starting point: what can a Mamba state do that attention or a linear layer over 
   observation.                      state-space system, for every step of the horizon at once (FreeModes).
 * It exchanges information at the   StateExchange: leaders write their state into the running states of their followers;
   forecast origin.                  every pair has its own transfer function = its own delay, sign and width.
+                                    SelectiveDelay: the data select the delay, for relations that drift; the
+                                    correlation that selects it is a state as well.
 * It is selective.                  Selector: the data choose, per variate and per part of the horizon, between several
                                     responses.  The choice is made by a small Mamba-3 that scans (past | future) patches
                                     and couples the variates (each pair with its own delay), or by cheaper selectors
@@ -223,6 +225,61 @@ class StateExchange(nn.Module):
         return y + torch.einsum("qkbn,qh->bhn", s[None] @ c, modes)
 
 
+class SelectiveDelay(nn.Module):
+    """Lead-lag whose delay is selected by the data, for relations whose delay drifts.
+
+        led_n(t) = sum_j a_nj sum_tau w_nj(tau) z_j(t - tau),   w_nj = softmax(prior_nj(tau) + k_nj rho_nj(tau))
+
+    z_j is the leader's innovation, continued after the forecast origin by its own free response.  A delay is a rotation
+    of the leader's state: this is the input-dependent rotation angle of Mamba-3, one for every pair of variates.  rho is
+    the normalized form of a correlation state with a forgetting time of `memory` steps,
+
+        c_nj(tau; t) = exp(-1 / memory) c_nj(tau; t - 1) + d_n(t) d_j(t - tau),
+
+    so that w_nj is the posterior of the delay.  The state starts from zero in every window or (stateful) is never reset.
+    """
+
+    def __init__(self, n_vars, max_lag, memory=48, stateful=False):
+        super().__init__()
+        self.max_lag, self.memory, self.history = max_lag, memory, None
+        self.stateful = stateful
+        self.gain = scaled_lr(nn.Parameter(torch.zeros(n_vars, n_vars)), 4.0)
+        self.match = scaled_lr(nn.Parameter(torch.zeros(n_vars, n_vars)), 20.0)
+        self.prior = scaled_lr(nn.Parameter(torch.zeros(n_vars, n_vars, max_lag + 1)), 20.0)
+        self.register_buffer("others", 1 - torch.eye(n_vars))
+
+    def correlation(self, d):                                            # [B, S, N] -> [B, follower, leader, lags]
+        """The normalized state after the S steps d (evaluated in closed form)."""
+        weight = torch.exp(torch.arange(1 - d.shape[1], 1, device=d.device) / self.memory)[:, None]
+        power = (weight * d.square()).sum(1).sqrt() + 1e-4
+        follower, leader = (torch.fft.rfft(v.transpose(1, 2), n=2 * d.shape[1]) for v in (weight * d, d))
+        c = torch.fft.irfft(follower[:, :, None] * leader[:, None].conj(), n=2 * d.shape[1])[..., : self.max_lag + 1]
+        return c / (power[:, :, None] * power[:, None])[..., None]
+
+    def seen(self, origin):                                              # older steps have a weight below 1 %
+        steps = origin[:, None] + torch.arange(-5 * self.memory - self.max_lag, 0, device=origin.device)
+        return self.history[steps.clamp(min=0)] * (steps >= 0)[..., None]
+
+    @torch.no_grad()
+    def identify(self, d, seq_len, n_windows=512):
+        """Sign of every relation and prior of its delay from the innovations d [T, N] of the training part."""
+        origins = torch.linspace(seq_len, len(d), n_windows).long()
+        rho = torch.cat([self.correlation(self.seen(t) if self.stateful else d[t[:, None] + torch.arange(-seq_len, 0)])
+                         for t in origins.split(64)])
+        mean = rho.mean(0)
+        self.match.copy_(10 * mean.gather(-1, mean.abs().argmax(-1, keepdim=True))[..., 0].sign())
+        self.prior.copy_((self.match[..., None] * rho).softmax(-1).mean(0).clamp(min=1e-4).log())
+
+    def forward(self, r, future, origin):
+        """innovation r [B, L, N], its free response future [B, H, N], origin [B]: first step after the window
+        -> what the leaders explain [B, L + H, N]"""
+        rho = self.correlation(self.seen(origin) if self.stateful else r)
+        w = (self.prior + self.match[..., None] * rho).softmax(-1) * (self.gain * self.others)[..., None]
+        z = F.pad(torch.cat([r, future], 1), (0, 0, self.max_lag, 0))    # nothing is known before the window
+        z = z.unfold(1, self.max_lag + 1, 1).flip(-1)                    # [B, L + H, leader, lags]: z(t - lag)
+        return torch.einsum("bhjt,bnjt->bhn", z, w)
+
+
 class DelayCoupling(nn.Module):
     """The variates' tokens are exchanged through a row-normalized matrix.
 
@@ -354,7 +411,8 @@ class CarryMamba(nn.Module):
     given to `identify` / `observe`.
 
     calendar      carried calendar state with observer gain
-    stateful      the state keeps following the series and is never reset (uses observations older than the window)
+    stateful      the states (seasons, delays) keep following the series and are never reset (this uses observations
+                  older than the window)
     selective_reset  the window may replace the seasonal state (needs a calendar and two days in the window)
     reversion     the level innovation decays towards the level of the carried state
     typical       the calendar state is the median week instead of the average week (series with rare large events)
@@ -371,6 +429,8 @@ class CarryMamba(nn.Module):
     n_clock       number of responses that are selected by the time of day / week alone
     n_states      > 0: pairwise lead-lag transfer functions between all variates (for data with real propagation),
                   n_modes decoder modes each, learned at pair_lr times the learning rate
+    max_lag       > 0: every pair of variates also has a delay of up to max_lag steps that is selected by the data (for
+                  relations whose delay drifts), with a forgetting time of lag_memory steps
     rank          > 0: low-rank deviation of every variate from the shared response
     n_groups      > 0: delay-aware coupling (delay = rotation) inside the Mamba-3 selector
     censored      variates that rest at their minimum (night, no rain, no traffic): forecast = max(minimum, state)
@@ -380,8 +440,9 @@ class CarryMamba(nn.Module):
                  seasons=((1, 3), (1, 10), (7, 3)), selective_reset=False, reversion=True, typical=False,
                  saturation=(), max_scale=None, min_var=1e-5, selector="mamba", n_responses=8, modal=True,
                  level_input=True, correction=True, summary=True, bounded=False, n_clock=0, coupled=True, n_states=0,
-                 n_modes=4, pair_lr=0.2, rank=0, censored=False, n_day=4, n_week=2, n_harmonics=84, d_model=32,
-                 d_state=8, expand=1, n_layers=1, patch_len=12, n_future=4, dropout=0.0, n_groups=0, mode="full"):
+                 n_modes=4, pair_lr=0.2, max_lag=0, lag_memory=48, rank=0, censored=False, n_day=4, n_week=2,
+                 n_harmonics=84, d_model=32, d_state=8, expand=1, n_layers=1, patch_len=12, n_future=4, dropout=0.0,
+                 n_groups=0, mode="full"):
         super().__init__()
         self.seq_len, self.pred_len, self.day_len = seq_len, pred_len, day_len
         self.bounded, self.min_var, self.censored, self.rank = bounded, min_var, censored, rank
@@ -405,6 +466,7 @@ class CarryMamba(nn.Module):
         if saturation:
             self.gated_response = scaled_lr(nn.Parameter(torch.zeros(pred_len, len(saturation) * seq_len)), 4.0)
         self.exchange = StateExchange(n_vars, seq_len, pred_len, n_states, n_modes, pair_lr) if coupled else None
+        self.delayed = SelectiveDelay(n_vars, max_lag, lag_memory, stateful) if max_lag else None
 
         cycles = [k / day_len for k in range(1, n_day + 1)] + [k / (7 * day_len) for k in range(1, n_week + 1)]
         self.register_buffer("cycles", 2 * math.pi * torch.tensor(cycles))
@@ -443,12 +505,16 @@ class CarryMamba(nn.Module):
             self.floor.copy_(torch.where(((train - low).abs() < 1e-3).float().mean(0) > 0.02, low, self.floor))
         if self.calendar is not None:
             self.calendar.identify(train, clock_train, self.typical)
-            if self.season is not None:
-                self.season.reference.copy_(self.calendar.coef)
-                self.observe(x, clock)
-                origins = torch.linspace(0, n_train - self.seq_len - self.pred_len, 1500).long()
-                self.season.identify(self._innovation(train, clock_train), clock[origins] + self.seq_len, self.pred_len)
+        if self.season is not None:
+            self.season.reference.copy_(self.calendar.coef)
+        self.observe(x, clock)
+        if self.season is not None:
+            origins = torch.linspace(0, n_train - self.seq_len - self.pred_len, 1500).long()
+            self.season.identify(self._innovation(train, clock_train), clock[origins] + self.seq_len, self.pred_len)
+        if self.calendar is not None:
             self.shrink.copy_(self._observer_gain(train, clock_train, n_windows))
+        if self.delayed is not None:
+            self.delayed.identify(train if self.calendar is None else train - self.calendar(clock_train), self.seq_len)
         if isinstance(self.trunk, MambaTrunk) and self.trunk.blocks[0].couple.n_groups:
             delay = pairwise_delay(train, self.day_len, max_lag)
             for block in self.trunk.blocks:
@@ -459,13 +525,17 @@ class CarryMamba(nn.Module):
         """x - calendar with one row per time step (nan where a step is missing)"""
         d = x.new_full((int(clock[-1]) + 1, x.shape[1]), float("nan"))
         for rows in torch.arange(len(x), device=x.device).split(4096):
-            d[clock[rows]] = x[rows] - self.calendar.basis(clock[rows]) @ self.season.reference
+            d[clock[rows]] = x[rows] if self.season is None else (
+                x[rows] - self.calendar.basis(clock[rows]) @ self.season.reference)
         return d
 
     @torch.no_grad()
     def observe(self, x, clock):
-        """stateful=True: run the carried state over the history x [T, N].  Causal: windows read it at their origin."""
-        self.season.scan(self._innovation(x, clock))
+        """stateful=True: run the carried states over the history x [T, N].  Causal: windows read them at their origin."""
+        if self.season is not None:
+            self.season.scan(self._innovation(x, clock))
+        if self.delayed is not None and self.delayed.stateful:
+            self.delayed.history = torch.nan_to_num(self._innovation(x, clock))
 
     def carried(self, t):
         """Carried state for the steps t [B, L + H]."""
@@ -531,6 +601,12 @@ class CarryMamba(nn.Module):
         if self.decay is not None:
             y = y + level * (torch.exp(-self.decay * self.steps) - 1)
 
+        if self.exchange is not None:
+            y = y + self.exchange(r.clamp(-5, 5))
+        if self.delayed is not None:                                     # the own responses continue only what the
+            z = r.clamp(-5, 5)                                           # leaders do not explain
+            led = self.delayed(z, self.response @ z, t0 + size)
+            y, r = y + led[:, size:], r - led[:, :size]
         y = y + self.response @ r
         gated = []
         if self.saturation:
@@ -541,8 +617,6 @@ class CarryMamba(nn.Module):
         r, level = r.clamp(-5, 5), level.clamp(-5, 5)
         if self.rank:
             y = y + torch.einsum("np,bphn->bhn", self.own_u, self.own_v @ r[:, None])
-        if self.exchange is not None:
-            y = y + self.exchange(r)
 
         e = torch.cat([r, *[level] * self.level_input, *gated], 1)       # what the selected responses act on
         angle = (t0[:, None] + size).float() % (7 * self.day_len) * self.cycles

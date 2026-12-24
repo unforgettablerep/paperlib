@@ -1,4 +1,7 @@
 {"data": "ECL", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1308, "mae": 0.2208, "val_mae": 0.1942, "epoch": 5, "params": 323974, "seconds": 985}
+{"data": "ECL", "pred_len": 192, "stateful": false, "seed": 0, "mse": 0.1479, "mae": 0.237, "val_mae": 0.2083, "epoch": 5, "params": 343966, "seconds": 1477}
+{"data": "ECL", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.1635, "mae": 0.2548, "val_mae": 0.2225, "epoch": 5, "params": 373954, "seconds": 1964}
+{"data": "ECL", "pred_len": 720, "stateful": false, "seed": 0, "mse": 0.1961, "mae": 0.2856, "val_mae": 0.2463, "epoch": 5, "params": 453922, "seconds": 3931}
 {"data": "ETTh1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3779, "mae": 0.3855, "val_mae": 0.5364, "epoch": 6, "params": 48143, "seconds": 25}
 {"data": "ETTh1", "pred_len": 192, "stateful": false, "seed": 0, "mse": 0.4316, "mae": 0.4157, "val_mae": 0.646, "epoch": 5, "params": 68135, "seconds": 28}
 {"data": "ETTh1", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.4727, "mae": 0.438, "val_mae": 0.7532, "epoch": 1, "params": 98123, "seconds": 30}
@@ -19,6 +22,9 @@
 {"data": "Exchange", "pred_len": 192, "stateful": false, "seed": 0, "mse": 0.166, "mae": 0.2889, "val_mae": 0.3414, "epoch": 4, "params": 18432, "seconds": 3}
 {"data": "Exchange", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.3055, "mae": 0.3981, "val_mae": 0.451, "epoch": 7, "params": 32256, "seconds": 5}
 {"data": "Exchange", "pred_len": 720, "stateful": false, "seed": 0, "mse": 0.8151, "mae": 0.6792, "val_mae": 0.8523, "epoch": 4, "params": 69120, "seconds": 5}
+{"data": "PEMS04", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0661, "mae": 0.1622, "val_mae": 0.1602, "epoch": 5, "params": 277598, "seconds": 734}
+{"data": "PEMS04", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.0741, "mae": 0.1713, "val_mae": 0.1673, "epoch": 5, "params": 289604, "seconds": 848}
+{"data": "PEMS04", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.0983, "mae": 0.1936, "val_mae": 0.1826, "epoch": 5, "params": 302764, "seconds": 1289}
 {"data": "PEMS08", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0667, "mae": 0.1587, "val_mae": 0.1624, "epoch": 5, "params": 118952, "seconds": 416}
 {"data": "PEMS08", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.0865, "mae": 0.1729, "val_mae": 0.1757, "epoch": 5, "params": 130958, "seconds": 433}
 {"data": "PEMS08", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.1121, "mae": 0.1896, "val_mae": 0.1921, "epoch": 5, "params": 134122, "seconds": 538}
@@ -28,6 +34,9 @@
 {"data": "Solar", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.2438, "mae": 0.2267, "val_mae": 0.1898, "epoch": 5, "params": 628573, "seconds": 242}
 {"data": "Solar", "pred_len": 720, "stateful": false, "seed": 0, "mse": 0.2708, "mae": 0.2364, "val_mae": 0.1878, "epoch": 5, "params": 1298269, "seconds": 506}
 {"data": "Traffic", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.4145, "mae": 0.2451, "val_mae": 0.215, "epoch": 5, "params": 1767109, "seconds": 1784}
+{"data": "Traffic", "pred_len": 192, "stateful": false, "seed": 0, "mse": 0.4305, "mae": 0.2529, "val_mae": 0.2132, "epoch": 5, "params": 1805533, "seconds": 2640}
+{"data": "Traffic", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.4462, "mae": 0.2603, "val_mae": 0.2162, "epoch": 5, "params": 1863169, "seconds": 3863}
+{"data": "Traffic", "pred_len": 720, "stateful": false, "seed": 0, "mse": 0.4762, "mae": 0.2779, "val_mae": 0.2296, "epoch": 5, "params": 2016865, "seconds": 6956}
 {"data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1459, "mae": 0.1869, "val_mae": 0.247, "epoch": 8, "params": 102212, "seconds": 160}
 {"data": "Weather", "pred_len": 192, "stateful": false, "seed": 0, "mse": 0.1935, "mae": 0.2351, "val_mae": 0.2969, "epoch": 8, "params": 159068, "seconds": 172}
 {"data": "Weather", "pred_len": 336, "stateful": false, "seed": 0, "mse": 0.2481, "mae": 0.2794, "val_mae": 0.3527, "epoch": 8, "params": 244352, "seconds": 241}

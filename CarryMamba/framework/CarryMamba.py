@@ -28,7 +28,7 @@ class Model(nn.Module):
         self.day_len, self.freq = FILES[name][1], configs.freq
         self.time_features = configs.embed == "timeF"
         args, _ = get_config(name, configs.pred_len, stateful=False)
-        for key in ("d_model", "d_state", "dropout", "selector", "n_layers", "n_states"):
+        for key in ("d_model", "d_state", "dropout", "selector", "n_layers", "n_states", "max_lag"):
             value = getattr(configs, f"carry_{key}", None)
             if value is not None:
                 args[key] = value

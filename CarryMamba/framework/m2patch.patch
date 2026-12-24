@@ -1,9 +1,9 @@
 diff --git b/src/configs/custom_CarryMamba.py b/src/configs/custom_CarryMamba.py
 new file mode 100644
-index 0000000..ec3ede2
+index 0000000..639c29d
 --- /dev/null
 +++ b/src/configs/custom_CarryMamba.py
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +def add_carrymamba_parser(parser):
 +    """Optional: without these arguments the settings of carrymamba/configs.py for the data set are used."""
 +    parser.add_argument("--carry_d_model", type=int, help="width of the Mamba-3 trunk")
@@ -13,6 +13,8 @@ index 0000000..ec3ede2
 +    parser.add_argument("--carry_selector", choices=("mamba", "mlp"), help="what selects the responses")
 +    parser.add_argument("--carry_n_states", type=int,
 +                        help="> 0: pairwise lead-lag transfer functions (levels / tendencies of every leader)")
++    parser.add_argument("--carry_max_lag", type=int,
++                        help="> 0: delays of up to this many steps that are selected by the window (for drifting delays)")
 diff --git a/src/configs/model_parser_dict.py b/src/configs/model_parser_dict.py
 index f8d290b..f01143a 100644
 --- a/src/configs/model_parser_dict.py

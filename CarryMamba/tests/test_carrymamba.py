@@ -7,7 +7,7 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from carrymamba import mamba3
-from carrymamba.model import CarryMamba, SeasonalState, pairwise_delay
+from carrymamba.model import CarryMamba, SeasonalState, SelectiveDelay, pairwise_delay
 
 
 def test_kernel():
@@ -60,7 +60,7 @@ def test_causality():
     for selector in ("mlp", "mamba"):
         torch.manual_seed(0)
         model = CarryMamba(96, 48, 4, 24, stateful=True, selector=selector, correction=True, n_states=3, rank=2,
-                           n_clock=2, n_groups=4 if selector == "mamba" else 0).identify(x, 1400)
+                           max_lag=9, lag_memory=30, n_clock=2, n_groups=4 if selector == "mamba" else 0).identify(x, 1400)
         with torch.no_grad():
             for p in model.parameters():
                 p += 0.02 * torch.randn_like(p)
@@ -103,6 +103,39 @@ def test_delay():
     source = source - torch.nn.functional.avg_pool1d(source[None], 101, 1, 50)[0]
     x = torch.stack([source[20 - k: 4900 - k] for k in (0, 3, 9)], 1) + 0.1 * torch.randn(4880, 3)
     assert pairwise_delay(x, 24)[1:, 0].tolist() == [3, 9]
+
+
+def test_correlation_state():
+    """The state of the delays read at an origin equals a plain recursion over everything before that origin."""
+    d = torch.randn(400, 3)
+    module = SelectiveDelay(3, 7, memory=20, stateful=True)
+    module.history = d
+    for origin in (30, 300):
+        c, power = torch.zeros(3, 3, 8), torch.zeros(3)
+        for t in range(origin):
+            delayed = torch.stack([d[t - k] if t >= k else torch.zeros(3) for k in range(8)], -1)
+            c, power = math.exp(-1 / 20) * c + d[t][:, None, None] * delayed, math.exp(-1 / 20) * power + d[t] ** 2
+        rho = c / (power[:, None] * power).sqrt()[..., None]
+        assert torch.allclose(module.correlation(module.seen(torch.tensor([origin])))[0], rho, atol=0.01)
+
+
+def test_selective_delay():
+    """A delay that differs from window to window is read off the window: the last steps of the leader become the next
+    steps of its follower."""
+    torch.manual_seed(0)
+    noise = torch.randn(64, 200)
+    leader = torch.nn.functional.avg_pool1d(noise, 7, 1, 3) * 2.6
+    delays = torch.randint(5, 21, (64,))
+    follower = -torch.stack([v.roll(int(d)) for v, d in zip(leader, delays)])
+    x = torch.stack([leader, follower], 2)[:, 40:]                       # [windows, 160, 2], the follower lags
+    module = SelectiveDelay(2, 24)
+    module.identify(x[:32, :96].reshape(-1, 2), 96, 32)
+    assert module.match[1, 0] < 0                                        # the follower has the opposite sign
+    with torch.no_grad():
+        module.gain[1, 0], module.match[1, 0] = -1, -40
+    forecast = module(x[32:, :96], torch.zeros(32, 48, 2), None)[:, 96:, 1]
+    known = torch.arange(1, 49) <= delays[32:, None]
+    assert (forecast - x[32:, 96:144, 1])[known].square().mean() < 0.1 * x[32:, 96:144, 1][known].square().mean()
 
 
 def test_backends():

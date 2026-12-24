@@ -77,10 +77,45 @@ def variants(runs, label):
     return "\n".join(lines)
 
 
+def exchange():
+    """where the lead-lag information enters: MSE and recovered share of the attainable gain"""
+    place, synth, noaa = load_mse("placement"), load_mse("synthetic"), load("noaa")
+    other = {"逐对传递函数": "逐对传递函数（采用）"}                     # name of the same variant in noaa.jsonl
+    start, best = place.get("不加时滞信息", {}), synth.get("最优预测（已知真实过程）", {})
+
+    def row(name, part, pressure):
+        cells = []
+        for d in ("fixed", "drift"):
+            v = part.get(d)
+            share = f"（{100 * (start[d] - v) / (start[d] - best[d]):.0f} %）" if v and d in start and d in best else ""
+            cells.append(f"{v:.3f}{share}" if v else "–")
+        return f"| {name} | " + " | ".join(cells) + f" | {f'{pressure:.3f}' if pressure else '–'} |"
+
+    lines = ["| MSE（回收） | 合成，固定时滞 | 合成，漂移时滞 | 气压 |", "|---|---|---|---|"]
+    lines += [row("S-Mamba：" + name, part, part.get("noaa")) for name, part in place.items()]
+    for name, part in synth.items():
+        pressure = noaa.get(other.get(name, name), {}).get(("NOAA", 48))
+        lines.append(row(name if "最优" in name or "LIFT" in name else "**CarryMamba**：" + name, part, pressure and pressure[2] >= 3 and pressure[0]))
+    return "\n".join(lines)
+
+
+def load_mse(name):
+    """{variant: {data: mean MSE over the seeds}}, without settings of which seeds are missing"""
+    seeds = {"fixed": 5, "drift": 5, "noaa": 3}
+    runs = collections.defaultdict(lambda: collections.defaultdict(list))
+    path = os.path.join(HERE, name + ".jsonl")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            r = json.loads(line)
+            runs[r["variant"]][r["data"]].append(r["mse"])
+    return {variant: {d: sum(v) / len(v) for d, v in part.items() if len(v) >= seeds[d]} for variant, part in runs.items()}
+
+
 def main():
     reset, stateful = load("reset").get("", {}), load("stateful").get("", {})
     print("## averages over four horizons, MSE / MAE\n\n" + averages(reset, stateful))
     print("\n## all horizons\n\n" + horizons(reset, stateful))
+    print("\n## where the lead-lag information enters\n\n" + exchange())
     for name in ("ablation", "control", "noaa"):
         print(f"\n## {name}\n\n" + variants(load(name), "MSE / MAE"))
 
