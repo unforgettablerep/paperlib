@@ -1,7 +1,7 @@
 """CarryMamba inside the M2Patch framework: copy this file to src/model/ and the folder carrymamba/ next to src/.
 
-Everything the framework offers a hook for is used: build_optimizer (learning-rate multipliers of the linear responses) and
-compute_train_loss (L1 loss with weights 1 / sqrt(step)).  The calendar phase of a window is read from its time marks.
+Everything the framework offers a hook for is used: build_optimizer (learning-rate multipliers of the linear responses)
+and compute_train_loss (L1 loss with weights 1 / sqrt(step)).  The calendar phase of a window is read from its marks.
 """
 import torch
 import torch.nn as nn
@@ -28,7 +28,7 @@ class Model(nn.Module):
         self.day_len, self.freq = FILES[name][1], configs.freq
         self.time_features = configs.embed == "timeF"
         args, _ = get_config(name, configs.pred_len, stateful=False)
-        for key in ("d_model", "d_state", "dropout", "selector", "n_layers", "n_groups"):
+        for key in ("d_model", "d_state", "dropout", "selector", "n_layers", "n_states"):
             value = getattr(configs, f"carry_{key}", None)
             if value is not None:
                 args[key] = value

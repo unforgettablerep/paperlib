@@ -27,6 +27,7 @@ FILES = {
     "PEMS04": (("PEMS04.npz", "pems04.npz"), 288),
     "PEMS07": (("PEMS07.npz", "pems07.npz"), 288),
     "PEMS08": (("PEMS08.npz", "pems08.npz"), 288),
+    "NOAA": (("noaa_pressure.npz",), 24),                                # python -m carrymamba.noaa
 }
 
 
@@ -40,7 +41,7 @@ def parse_date(text):
 
 
 def read(path, day_len):
-    """x [T, N] float64 and clock [T] from .npz (PEMS), .csv with a header and a date column, or plain .txt"""
+    """x [T, N] float64 and clock [T] from .npz (PEMS, NOAA), .csv with a header and a date column, or plain .txt"""
     if path.endswith(".npz"):
         x = np.load(path)["data"]
         return (x[:, :, 0] if x.ndim == 3 else x).astype("float64"), np.arange(len(x))

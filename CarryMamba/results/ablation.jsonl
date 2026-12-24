@@ -1,0 +1,1 @@
+{"variant": "完整模型", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2957, "mae": 0.3353, "val_mae": 0.3777, "epoch": 8, "params": 52965, "seconds": 97}

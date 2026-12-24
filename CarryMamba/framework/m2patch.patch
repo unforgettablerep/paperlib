@@ -1,0 +1,126 @@
+diff --git b/src/configs/custom_CarryMamba.py b/src/configs/custom_CarryMamba.py
+new file mode 100644
+index 0000000..ec3ede2
+--- /dev/null
++++ b/src/configs/custom_CarryMamba.py
+@@ -0,0 +1,9 @@
++def add_carrymamba_parser(parser):
++    """Optional: without these arguments the settings of carrymamba/configs.py for the data set are used."""
++    parser.add_argument("--carry_d_model", type=int, help="width of the Mamba-3 trunk")
++    parser.add_argument("--carry_d_state", type=int, help="states per head of the Mamba-3 trunk")
++    parser.add_argument("--carry_n_layers", type=int, help="number of Mamba-3 blocks")
++    parser.add_argument("--carry_dropout", type=float, help="dropout of the trunk")
++    parser.add_argument("--carry_selector", choices=("mamba", "mlp"), help="what selects the responses")
++    parser.add_argument("--carry_n_states", type=int,
++                        help="> 0: pairwise lead-lag transfer functions (levels / tendencies of every leader)")
+diff --git a/src/configs/model_parser_dict.py b/src/configs/model_parser_dict.py
+index f8d290b..f01143a 100644
+--- a/src/configs/model_parser_dict.py
++++ b/src/configs/model_parser_dict.py
+@@ -11,6 +11,7 @@ from src.configs.custom_TimeMixer import add_timemixer_parser
+ from src.configs.custom_DisenTS import add_disents_parser
+ from src.configs.custom_MMPD import add_mmpd_parser
+ from src.configs.custom_SimpleTM import add_simpletm_parser
++from src.configs.custom_CarryMamba import add_carrymamba_parser
+ 
+ model_parser_dict = {
+     "__all__": [add_common_args],
+@@ -33,6 +34,7 @@ model_parser_dict = {
+     "DisenTS": [add_disents_parser],
+     "MMPD": [add_mmpd_parser],
+     "SimpleTM": [add_simpletm_parser],
++    "CarryMamba": [add_carrymamba_parser],
+ }
+ 
+ model_aliases = {
+@@ -55,4 +57,5 @@ model_aliases = {
+     "DisenTS": "DisenTS",
+     "MMPD": "MMPD",
+     "SimpleTM": "SimpleTM",
++    "CarryMamba": "CarryMamba",
+ }
+diff --git a/src/data_provider/data_loader.py b/src/data_provider/data_loader.py
+index 8cf217d..903f9c3 100644
+--- a/src/data_provider/data_loader.py
++++ b/src/data_provider/data_loader.py
+@@ -349,6 +349,7 @@ class Dataset_PEMS(Dataset):
+         test_data = data[int((train_ratio + valid_ratio) * len(data)):]
+         total_data = [train_data, valid_data, test_data]
+         data = total_data[self.set_type]
++        self.first_row = sum(len(part) for part in total_data[:self.set_type])
+ 
+         if self.scale:
+             self.scaler.fit(train_data)
+@@ -368,8 +369,8 @@ class Dataset_PEMS(Dataset):
+ 
+         seq_x = self.data_x[s_begin:s_end]
+         seq_y = self.data_y[r_begin:r_end]
+-        seq_x_mark = torch.zeros(seq_x.shape[0], 1)
+-        seq_y_mark = torch.zeros(seq_x.shape[0], 1)
++        seq_x_mark = torch.arange(s_begin, s_end)[:, None] + self.first_row          # row number in the whole series
++        seq_y_mark = torch.arange(r_begin, r_end)[:, None] + self.first_row
+ 
+         return seq_x, seq_y, seq_x_mark, seq_y_mark
+ 
+@@ -430,6 +431,7 @@ class Dataset_Solar(Dataset):
+         border1 = border1s[self.set_type]
+         border2 = border2s[self.set_type]
+ 
++        self.first_row = border1
+         df_data = raw_values
+ 
+         if self.scale:
+@@ -450,8 +452,8 @@ class Dataset_Solar(Dataset):
+ 
+         seq_x = self.data_x[s_begin:s_end]
+         seq_y = self.data_y[r_begin:r_end]
+-        seq_x_mark = torch.zeros(seq_x.shape[0], 1)
+-        seq_y_mark = torch.zeros(seq_x.shape[0], 1)
++        seq_x_mark = torch.arange(s_begin, s_end)[:, None] + self.first_row          # row number in the whole series
++        seq_y_mark = torch.arange(r_begin, r_end)[:, None] + self.first_row
+ 
+         return seq_x, seq_y, seq_x_mark, seq_y_mark
+ 
+diff --git a/src/experiments/exp_basic.py b/src/experiments/exp_basic.py
+index 45b160a..4697196 100644
+--- a/src/experiments/exp_basic.py
++++ b/src/experiments/exp_basic.py
+@@ -2,7 +2,7 @@ import os
+ import torch
+ from src.model import Transformer, Informer, Reformer, Flowformer, Flashformer, \
+     Autoformer, S_Mamba, PatchTST, DLinear, BiMamba4TS, iTransformer, \
+-    M2Patch, Crossformer, TimesNet, TiDE, TimeMixer, DisenTS, MMPD, SimpleTM
++    M2Patch, Crossformer, TimesNet, TiDE, TimeMixer, DisenTS, MMPD, SimpleTM, CarryMamba
+ 
+ 
+ class Exp_Basic(object):
+@@ -28,6 +28,7 @@ class Exp_Basic(object):
+             "DisenTS": DisenTS,
+             "MMPD": MMPD,
+             "SimpleTM": SimpleTM,
++            "CarryMamba": CarryMamba,
+         }
+         self.device = self._acquire_device()
+         self.model = self._build_model().to(self.device)
+diff --git a/src/experiments/exp_long_term_forecasting.py b/src/experiments/exp_long_term_forecasting.py
+index 237e311..55067e3 100644
+--- a/src/experiments/exp_long_term_forecasting.py
++++ b/src/experiments/exp_long_term_forecasting.py
+@@ -186,7 +186,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
+         return loss
+ 
+     def _prepare_batch_marks(self, batch_x_mark, batch_y_mark):
+-        if "PEMS" in self.args.data or "Solar" in self.args.data:
++        if ("PEMS" in self.args.data or "Solar" in self.args.data) and self.args.model != "CarryMamba":
+             return None, None
+         return batch_x_mark.float().to(self.device), batch_y_mark.float().to(self.device)
+ 
+diff --git a/src/model/__init__.py b/src/model/__init__.py
+index 535577a..a63d53f 100644
+--- a/src/model/__init__.py
++++ b/src/model/__init__.py
+@@ -31,3 +31,4 @@ TimeMixer = _load("TimeMixer")
+ DisenTS = _load("DisenTS")
+ MMPD = _load("MMPD")
+ SimpleTM = _load("SimpleTM")
++CarryMamba = _load("CarryMamba")

@@ -5,7 +5,7 @@ Starting point: what can a Mamba state do that attention or a linear layer over 
 * It does not have to be reset.     CalendarState / SeasonalState: undamped rotating modes that are already running when
                                     the window starts; an observer gain (closed form) corrects them with the window.
 * It keeps running after the last   Response: the innovation (window - carried state) continues as the response of a
-  observation.                      state-space system, for every step of the horizon at once.
+  observation.                      state-space system, for every step of the horizon at once (FreeModes).
 * It exchanges information at the   StateExchange: leaders write their state into the running states of their followers;
   forecast origin.                  every pair has its own transfer function = its own delay, sign and width.
 * It is selective.                  Selector: the data choose, per variate and per part of the horizon, between several
@@ -118,6 +118,27 @@ class SeasonalState(nn.Module):
         self.gain.copy_(torch.linalg.solve(gram + ridge * eye, load[..., None])[..., 0].T)
 
 
+class FreeModes(nn.Module):
+    """What a state does after the last observation: damped rotating modes exp(-h / tau_k) cos(w_k h - phase_k) for the
+    steps h = 1 .. H -> [H, K].  Start values: decays without rotation, and the harmonics of the day with a short and a
+    long life; tau and w are learned."""
+
+    def __init__(self, pred_len, day_len, n_decay=6, n_day=4):
+        super().__init__()
+        harmonics = torch.arange(1, n_day + 1).repeat_interleave(4)
+        speed = torch.cat([torch.zeros(n_decay), 2 * math.pi * harmonics / day_len])
+        phase = torch.cat([torch.zeros(n_decay), torch.tensor([0.0, 0.5, 0.0, 0.5]).repeat(n_day) * math.pi])
+        tau = torch.cat([torch.logspace(math.log10(2.0), math.log10(4.0 * pred_len), n_decay),
+                         torch.tensor([0.5, 0.5, 8.0, 8.0]).repeat(n_day) * day_len])
+        keep = speed <= math.pi
+        self.log_tau, self.speed = nn.Parameter(tau[keep].log()), nn.Parameter(speed[keep])
+        self.register_buffer("phase", phase[keep])
+        self.register_buffer("steps", torch.arange(1, pred_len + 1).float()[:, None])
+
+    def forward(self):
+        return torch.exp(-self.steps * torch.exp(-self.log_tau)) * torch.cos(self.steps * self.speed - self.phase)
+
+
 # ------------------------------------------------------------------------------------------------------------- lead-lag
 class StateExchange(nn.Module):
     """Lead-lag through the state at the forecast origin.
@@ -130,7 +151,7 @@ class StateExchange(nn.Module):
 
     SCALES = (1, 3, 6, 12, 24, 48)
 
-    def __init__(self, n_vars, seq_len, pred_len, n_states=0, n_modes=4):
+    def __init__(self, n_vars, seq_len, pred_len, n_states=0, n_modes=4, pair_lr=0.2):
         super().__init__()
         self.n_states, self.n_modes = n_states, n_modes
         response = torch.randn(pred_len, seq_len) * 0.01
@@ -139,7 +160,7 @@ class StateExchange(nn.Module):
         self.weight = scaled_lr(nn.Parameter(torch.randn(n_vars, n_vars)), 4.0)
         self.scale = scaled_lr(nn.Parameter(torch.zeros(n_vars)), 4.0)
         if n_states:
-            self.output = scaled_lr(nn.Parameter(torch.zeros(n_modes * n_states, n_vars, n_vars)), 0.2)
+            self.output = scaled_lr(nn.Parameter(torch.zeros(n_modes * n_states, n_vars, n_vars)), pair_lr)
             self.log_decay = nn.Parameter(torch.logspace(0, -2, n_modes).log())
             self.speed = nn.Parameter(torch.linspace(0, 1, n_modes) * math.pi / 12)
             self.register_buffer("steps", torch.arange(1, pred_len + 1).float())
@@ -295,21 +316,26 @@ class CarryMamba(nn.Module):
                   single spike has limited influence (a robust Kalman filter)
     max_scale     windows whose size exceeds this many training standard deviations are forecast in their own units
     n_responses   number of responses the selector chooses from (0: one fixed response)
+    modal         the selected responses are free responses of damped rotating modes, only their input matrices differ
+                  (for horizons of at least 48 steps, a shorter one has too few steps for that)
+    level_input   the selected responses also act on the level innovation (off for series whose level drifts away)
     selector      "mamba" (Mamba-3 scan with variate coupling) or "mlp"
     correction    the selector's states are also decoded into an additive correction
     summary       "mamba" only: the future tokens start from a linear summary of the whole window
     n_clock       number of responses that are selected by the time of day / week alone
-    n_states      > 0: pairwise lead-lag transfer functions between all variates (for data with real propagation)
+    n_states      > 0: pairwise lead-lag transfer functions between all variates (for data with real propagation),
+                  n_modes decoder modes each, learned at pair_lr times the learning rate
     rank          > 0: low-rank deviation of every variate from the shared response
     n_groups      > 0: delay-aware coupling (delay = rotation) inside the Mamba-3 selector
     censored      variates that rest at their minimum (night, no rain, no traffic): forecast = max(minimum, state)
     """
 
     def __init__(self, seq_len, pred_len, n_vars, day_len, calendar=True, stateful=False,
-                 seasons=((1, 3), (1, 10), (7, 3)), reversion=True, n_responses=8, selector="mlp", correction=False,
-                 bounded=False, typical=False, saturation=(), max_scale=None, summary=False, n_clock=0, coupled=True, n_states=0, n_modes=4, rank=0, censored=False, min_var=1e-5,
-                 n_day=4, n_week=2, d_model=32, d_state=8, expand=1, n_layers=1, patch_len=12, n_future=4, dropout=0.0,
-                 n_groups=0, n_harmonics=84, mode="full"):
+                 seasons=((1, 3), (1, 10), (7, 3)), reversion=True, typical=False, saturation=(), max_scale=None,
+                 min_var=1e-5, selector="mamba", n_responses=8, modal=True, level_input=True, correction=True,
+                 summary=True, bounded=False, n_clock=0, coupled=True, n_states=0, n_modes=4, pair_lr=0.2, rank=0,
+                 censored=False, n_day=4, n_week=2, n_harmonics=84, d_model=32, d_state=8, expand=1, n_layers=1,
+                 patch_len=12, n_future=4, dropout=0.0, n_groups=0, mode="full"):
         super().__init__()
         self.seq_len, self.pred_len, self.day_len = seq_len, pred_len, day_len
         self.bounded, self.min_var, self.censored, self.rank = bounded, min_var, censored, rank
@@ -331,12 +357,13 @@ class CarryMamba(nn.Module):
             self.own_v = nn.Parameter(torch.randn(rank, pred_len, seq_len) * 0.02)
         if saturation:
             self.gated_response = scaled_lr(nn.Parameter(torch.zeros(pred_len, len(saturation) * seq_len)), 4.0)
-        self.exchange = StateExchange(n_vars, seq_len, pred_len, n_states, n_modes) if coupled else None
+        self.exchange = StateExchange(n_vars, seq_len, pred_len, n_states, n_modes, pair_lr) if coupled else None
 
         cycles = [k / day_len for k in range(1, n_day + 1)] + [k / (7 * day_len) for k in range(1, n_week + 1)]
         self.register_buffer("cycles", 2 * math.pi * torch.tensor(cycles))
         self.n_clock, self.n_responses = n_clock, n_responses
-        n_input = (1 + len(saturation)) * seq_len + 1                    # what the selected responses act on
+        self.level_input = level_input
+        n_input = (1 + len(saturation)) * seq_len + level_input          # what the selected responses act on
         if n_clock:
             self.clock_responses = scaled_lr(nn.Parameter(torch.zeros(n_clock, pred_len, n_input)), 4.0)
             self.clock_choice = nn.Parameter(torch.randn(2 * len(cycles), n_clock) / math.sqrt(len(cycles)))
@@ -346,7 +373,9 @@ class CarryMamba(nn.Module):
             self.trunk = MlpTrunk(*args, dropout) if selector == "mlp" else MambaTrunk(
                 *args, d_state, expand, n_layers, patch_len, n_future, dropout, n_groups, mode, summary)
         if n_responses:
-            self.responses = nn.Parameter(torch.randn(n_responses, pred_len, n_input) * 0.01)
+            self.modes = FreeModes(pred_len, day_len) if modal and pred_len >= 48 else None
+            rows = len(self.modes.speed) if self.modes is not None else pred_len
+            self.responses = nn.Parameter(torch.randn(n_responses, rows, n_input) * 0.01)
             self.choice = nn.Linear(d_model, n_responses)
             nn.init.zeros_(self.choice.weight)
             nn.init.zeros_(self.choice.bias)
@@ -417,6 +446,18 @@ class CarryMamba(nn.Module):
         return torch.where(lam > 20, lam, torch.log(torch.expm1(lam.clamp(1e-3, 20))))
 
     # ------------------------------------------------------------------------------------------------------- forecast
+    def select(self, a, e):
+        """sum_p a_p V_p e with the choice a [B, N, segments, P], the responses V_p and their input e [B, E, N].
+        modal: V_p = (free modes) B_p, the choice is a choice of the input matrix B like in Mamba"""
+        b, size, n = e.shape
+        v = self.responses.flatten(0, 1) @ e.transpose(0, 1).reshape(size, b * n)
+        v = v.view(len(self.responses), -1, b * n)
+        if self.modes is not None:
+            v = self.modes() @ v
+        v = F.pad(v, (0, 0, 0, a.shape[2] * self.trunk.seg_len - self.pred_len))
+        v = v.unflatten(1, (a.shape[2], -1)) * a.flatten(0, 1).permute(2, 1, 0)[:, :, None]
+        return v.sum(0).flatten(0, 1)[: self.pred_len].view(-1, b, n).transpose(0, 1)
+
     def forward(self, x, t0):
         if self.max_scale is None:
             return self.forecast(x, t0)
@@ -454,7 +495,7 @@ class CarryMamba(nn.Module):
         if self.exchange is not None:
             y = y + self.exchange(r)
 
-        e = torch.cat([r, level, *gated], 1)                             # what the selected responses act on
+        e = torch.cat([r, *[level] * self.level_input, *gated], 1)       # what the selected responses act on
         angle = (t0[:, None] + size).float() % (7 * self.day_len) * self.cycles
         clock = torch.cat([angle.cos(), angle.sin()], -1)
         if self.n_clock:
@@ -463,9 +504,7 @@ class CarryMamba(nn.Module):
             h = self.trunk((x / std).transpose(1, 2), None if m is None else (m / std).transpose(1, 2), clock)
             if self.n_responses:
                 a = self.choice(h).float()                               # [B, N, segments, responses]
-                a = torch.tanh(a) if self.bounded else a
-                a = a.repeat_interleave(self.trunk.seg_len, 2)[:, :, :pred]
-                y = y + torch.einsum("bnhp,bphn->bhn", a, self.responses @ e[:, None])
+                y = y + self.select(torch.tanh(a) if self.bounded else a, e)
             if self.correct is not None:
                 y = y + self.correct(h).float().flatten(2)[..., :pred].transpose(1, 2) * std
         if self.censored:                                                # the state may go below, the observation cannot

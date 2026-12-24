@@ -1,0 +1,7 @@
+{"data": "ETTm1", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.278, "mae": 0.3255, "val_mae": 0.369, "epoch": 8, "params": 52986, "seconds": 93}
+{"data": "ETTm1", "pred_len": 192, "stateful": true, "seed": 0, "mse": 0.3197, "mae": 0.3542, "val_mae": 0.43, "epoch": 8, "params": 72978, "seconds": 150}
+{"data": "ETTm1", "pred_len": 336, "stateful": true, "seed": 0, "mse": 0.3477, "mae": 0.3783, "val_mae": 0.4969, "epoch": 8, "params": 102966, "seconds": 194}
+{"data": "ETTm1", "pred_len": 720, "stateful": true, "seed": 0, "mse": 0.4064, "mae": 0.4117, "val_mae": 0.5985, "epoch": 7, "params": 182934, "seconds": 342}
+{"data": "ETTm2", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.1676, "mae": 0.2507, "val_mae": 0.228, "epoch": 4, "params": 52810, "seconds": 114}
+{"data": "ETTm2", "pred_len": 192, "stateful": true, "seed": 0, "mse": 0.2263, "mae": 0.2902, "val_mae": 0.2691, "epoch": 7, "params": 72802, "seconds": 145}
+{"data": "ETTm2", "pred_len": 336, "stateful": true, "seed": 0, "mse": 0.2722, "mae": 0.3243, "val_mae": 0.305, "epoch": 3, "params": 102790, "seconds": 175}

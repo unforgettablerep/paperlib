@@ -1,0 +1,1 @@
+{"variant": "window 672", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2972, "mae": 0.3406, "val_mae": 0.3929, "epoch": 8, "params": 304117, "seconds": 227}

@@ -2,7 +2,7 @@
 
     python -m carrymamba.train --data ETTm1 --pred_len 96 --data_dir /path/to/datasets
     python -m carrymamba.train --data ECL --pred_len 96 --stateful            # the state is carried through the series
-    python -m carrymamba.train --data ETTm1 --pred_len 96 --set selector=\\'mamba\\' n_layers=2 --fit epochs=10
+    python -m carrymamba.train --data ETTm1 --pred_len 96 --set selector=\\'mlp\\' --fit epochs=10
 
 The configuration of every data set is in configs.py.  Runs on CPU or GPU (--device cuda).
 """
