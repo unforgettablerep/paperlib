@@ -18,6 +18,9 @@
 {"data": "PEMS08", "pred_len": 24, "stateful": true, "seed": 0, "mse": 0.0733, "mae": 0.1611, "val_mae": 0.1654, "epoch": 5, "params": 131468, "seconds": 452}
 {"data": "PEMS08", "pred_len": 48, "stateful": true, "seed": 0, "mse": 0.0995, "mae": 0.1769, "val_mae": 0.1797, "epoch": 5, "params": 134632, "seconds": 344}
 {"data": "PEMS08", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.1225, "mae": 0.1906, "val_mae": 0.1954, "epoch": 5, "params": 144628, "seconds": 707}
+{"data": "Solar", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.1814, "mae": 0.1873, "val_mae": 0.1665, "epoch": 5, "params": 117471, "seconds": 485}
+{"data": "Solar", "pred_len": 192, "stateful": true, "seed": 0, "mse": 0.2098, "mae": 0.2039, "val_mae": 0.1761, "epoch": 5, "params": 137463, "seconds": 685}
+{"data": "Solar", "pred_len": 336, "stateful": true, "seed": 0, "mse": 0.2269, "mae": 0.2153, "val_mae": 0.1848, "epoch": 5, "params": 167451, "seconds": 992}
 {"data": "Weather", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.1407, "mae": 0.1819, "val_mae": 0.2406, "epoch": 8, "params": 102275, "seconds": 168}
 {"data": "Weather", "pred_len": 192, "stateful": true, "seed": 0, "mse": 0.184, "mae": 0.2254, "val_mae": 0.2897, "epoch": 8, "params": 159131, "seconds": 186}
 {"data": "Weather", "pred_len": 336, "stateful": true, "seed": 0, "mse": 0.2287, "mae": 0.2626, "val_mae": 0.3396, "epoch": 8, "params": 244415, "seconds": 244}

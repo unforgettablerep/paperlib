@@ -1,3 +1,9 @@
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3137, "mae": 0.343, "val_mae": 0.3882, "epoch": 6, "params": 4518944, "seconds": 428}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1505, "mae": 0.1867, "val_mae": 0.2445, "epoch": 9, "params": 4522444, "seconds": 682}
+{"variant": "OLinear + 不清零的状态，正交基取自创新序列", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.303, "mae": 0.3434, "val_mae": 0.3889, "epoch": 6, "params": 4520155, "seconds": 458}
+{"variant": "OLinear + 不清零的状态，正交基取自创新序列", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1533, "mae": 0.1923, "val_mae": 0.2442, "epoch": 8, "params": 4526077, "seconds": 706}
+{"variant": "OLinear + 不清零的状态，正交基取自原始序列", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3163, "mae": 0.3451, "val_mae": 0.3893, "epoch": 6, "params": 4520155, "seconds": 460}
+{"variant": "OLinear + 不清零的状态，正交基取自原始序列", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1528, "mae": 0.192, "val_mae": 0.244, "epoch": 8, "params": 4526077, "seconds": 644}
 {"variant": "CarryMamba，窗口 288 步", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2843, "mae": 0.3323, "val_mae": 0.3836, "epoch": 8, "params": 136805, "seconds": 169}
 {"variant": "CarryMamba，窗口 672 步", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.295, "mae": 0.3417, "val_mae": 0.3935, "epoch": 8, "params": 304293, "seconds": 285}
 {"variant": "CarryMamba，窗口 720 步", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.147, "mae": 0.1928, "val_mae": 0.2587, "epoch": 8, "params": 613924, "seconds": 484}
