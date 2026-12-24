@@ -88,6 +88,15 @@
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.785286624738035, "mae": 0.6428265721463254, "val_mae": 0.922387271482086, "epoch": 7, "params": 35061, "seconds": 38}
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.7834661331092195, "mae": 0.6422479133262191, "val_mae": 0.9240265980469131, "epoch": 5, "params": 35061, "seconds": 38}
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.7791263887137828, "mae": 0.6417931865217669, "val_mae": 0.9200987613088207, "epoch": 3, "params": 35061, "seconds": 33}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1619, "mae": 0.2722, "val_mae": 0.4005, "epoch": 6, "params": 1127200, "seconds": 366}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1679, "mae": 0.2778, "val_mae": 0.4166, "epoch": 4, "params": 1127200, "seconds": 336}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.1683, "mae": 0.2789, "val_mae": 0.405, "epoch": 3, "params": 1127200, "seconds": 271}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.3978, "mae": 0.4461, "val_mae": 0.6599, "epoch": 2, "params": 1330600, "seconds": 289}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4182, "mae": 0.4566, "val_mae": 0.67, "epoch": 1, "params": 1330600, "seconds": 230}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.3959, "mae": 0.4481, "val_mae": 0.6557, "epoch": 2, "params": 1330600, "seconds": 272}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6093, "mae": 0.582, "val_mae": 0.8553, "epoch": 2, "params": 1737400, "seconds": 330}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6105, "mae": 0.5757, "val_mae": 0.853, "epoch": 2, "params": 1737400, "seconds": 299}
+{"variant": "OLinear，去掉它的窗口归一化", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.5962, "mae": 0.5671, "val_mae": 0.8338, "epoch": 2, "params": 1737400, "seconds": 268}
 {"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.14920994918033312, "mae": 0.2587164716983696, "val_mae": 0.36108417360505757, "epoch": 0, "params": 230640, "seconds": 11}
 {"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.3688968241200895, "mae": 0.4218779407562526, "val_mae": 0.6063795867154819, "epoch": 0, "params": 461280, "seconds": 14}
 {"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.594881794756138, "mae": 0.5584024219383663, "val_mae": 0.7998172913935264, "epoch": 0, "params": 922560, "seconds": 23}
