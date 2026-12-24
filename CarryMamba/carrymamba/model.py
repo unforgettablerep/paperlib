@@ -118,6 +118,51 @@ class SeasonalState(nn.Module):
         self.gain.copy_(torch.linalg.solve(gram + ridge * eye, load[..., None])[..., 0].T)
 
 
+class SelectiveReset(nn.Module):
+    """The seasonal state as it would be if it started from the window alone, weighted by how wrong the carried state is.
+
+    The days of the window that are of the same kind as the predicted day are averaged; two days are of the same kind if
+    the carried state of all variates looks alike (working day, weekend).  The gain is a Kalman gain whose prior variance
+    is read off the innovation: near 0 if the innovation is noise, near 1 if the series has left its old pattern.
+    Without a similar day in the window the carried state is kept.
+    """
+
+    def __init__(self, n_vars, seq_len, pred_len, day_len):
+        super().__init__()
+        self.day, self.days = day_len, seq_len // day_len
+        self.skip, self.ahead = seq_len % day_len, math.ceil(pred_len / day_len)
+        self.gain = nn.Parameter(torch.ones(n_vars))
+        self.log_width = nn.Parameter(torch.tensor(0.1).log())
+
+    def by_day(self, v):                                                 # [B, days * day, N] -> [B, days, day, N]
+        v = v.unflatten(1, (-1, self.day))
+        return v - v.mean(2, keepdim=True)
+
+    def forward(self, r, m):
+        """innovation r [B, L, N], carried state m [B, L + H, N] -> correction of the state [B, L + H, N]"""
+        size, days = m.shape[1], self.days
+        with torch.autocast(r.device.type, enabled=False):
+            with torch.no_grad():                                        # squared distance of every day to the window days
+                c = m[:, self.skip:].float()
+                missing = (days + self.ahead) * self.day - c.shape[1]
+                c = self.by_day(F.pad(c, (0, 0, 0, missing), mode="replicate") if missing else c).flatten(2)
+                power = c.square().sum(2)
+                distance = power[:, :, None] + power[:, None, :days] - 2 * c @ c[:, :days].transpose(1, 2)
+                distance = distance.clamp(min=0) / power.mean(1)[:, None, None]
+            alike = torch.exp(-distance / self.log_width.exp())          # [B, days + ahead, days]
+            count = alike.sum(2)[..., None]
+            q = self.by_day(r[:, self.skip:].float())
+            profile = (alike @ q.flatten(2)).view(len(q), -1, *q.shape[2:]) / (count[..., None] + 1e-6)
+
+            others = alike[:, :days] * (1 - torch.eye(days, device=r.device))
+            noise = sum(others[:, k, :, None] * (q - q[:, k: k + 1]).square().mean(2) for k in range(days)).sum(1) / 2
+            noise = noise / (others.sum((1, 2))[:, None] + 1e-6)         # variance between similar days [B, N]
+            prior = (q.square().mean((1, 2)) - noise).clamp(min=0)
+            gain = count * prior[:, None] / (count * prior[:, None] + noise[:, None] + 1e-6)
+            new = (self.gain * gain)[:, :, None] * profile
+        return F.pad(new.flatten(1, 2)[:, : size - self.skip], (0, 0, self.skip, 0))
+
+
 class FreeModes(nn.Module):
     """What a state does after the last observation: damped rotating modes exp(-h / tau_k) cos(w_k h - phase_k) for the
     steps h = 1 .. H -> [H, K].  Start values: decays without rotation, and the harmonics of the day with a short and a
@@ -310,6 +355,7 @@ class CarryMamba(nn.Module):
 
     calendar      carried calendar state with observer gain
     stateful      the state keeps following the series and is never reset (uses observations older than the window)
+    selective_reset  the window may replace the seasonal state (needs a calendar and two days in the window)
     reversion     the level innovation decays towards the level of the carried state
     typical       the calendar state is the median week instead of the average week (series with rare large events)
     saturation    () or levels c: input gate, the responses also see the innovation cut at c times its mean size, so a
@@ -331,11 +377,11 @@ class CarryMamba(nn.Module):
     """
 
     def __init__(self, seq_len, pred_len, n_vars, day_len, calendar=True, stateful=False,
-                 seasons=((1, 3), (1, 10), (7, 3)), reversion=True, typical=False, saturation=(), max_scale=None,
-                 min_var=1e-5, selector="mamba", n_responses=8, modal=True, level_input=True, correction=True,
-                 summary=True, bounded=False, n_clock=0, coupled=True, n_states=0, n_modes=4, pair_lr=0.2, rank=0,
-                 censored=False, n_day=4, n_week=2, n_harmonics=84, d_model=32, d_state=8, expand=1, n_layers=1,
-                 patch_len=12, n_future=4, dropout=0.0, n_groups=0, mode="full"):
+                 seasons=((1, 3), (1, 10), (7, 3)), selective_reset=False, reversion=True, typical=False,
+                 saturation=(), max_scale=None, min_var=1e-5, selector="mamba", n_responses=8, modal=True,
+                 level_input=True, correction=True, summary=True, bounded=False, n_clock=0, coupled=True, n_states=0,
+                 n_modes=4, pair_lr=0.2, rank=0, censored=False, n_day=4, n_week=2, n_harmonics=84, d_model=32,
+                 d_state=8, expand=1, n_layers=1, patch_len=12, n_future=4, dropout=0.0, n_groups=0, mode="full"):
         super().__init__()
         self.seq_len, self.pred_len, self.day_len = seq_len, pred_len, day_len
         self.bounded, self.min_var, self.censored, self.rank = bounded, min_var, censored, rank
@@ -347,6 +393,7 @@ class CarryMamba(nn.Module):
         if calendar:
             self.prior_gain = nn.Parameter(torch.ones(n_vars))
             self.shrink = nn.Parameter(torch.zeros(n_vars))
+        self.reset = SelectiveReset(n_vars, seq_len, pred_len, day_len) if selective_reset and calendar else None
         self.decay = nn.Parameter(torch.zeros(n_vars)) if reversion else None
         self.register_buffer("steps", torch.arange(1, pred_len + 1)[:, None] / seq_len)
         self.register_buffer("floor", torch.full((n_vars,), -1e6))
@@ -478,6 +525,8 @@ class CarryMamba(nn.Module):
             m, level, lam = m - base, mean - base, F.softplus(self.shrink) * 0.2
             m = m * ((x * m[:, :size]).mean(1, keepdim=True) + lam * self.prior_gain) / (
                 m[:, :size].square().mean(1, keepdim=True) + lam)
+            if self.reset is not None:
+                m = m + self.reset(x - m[:, :size], m)
             r, y = x - m[:, :size], y + m[:, size:]
         if self.decay is not None:
             y = y + level * (torch.exp(-self.decay * self.steps) - 1)

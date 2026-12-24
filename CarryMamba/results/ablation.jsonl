@@ -1,1 +1,29 @@
+{"variant": "完整模型", "data": "ECL", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1308, "mae": 0.2208, "val_mae": 0.1942, "epoch": 5, "params": 323974, "seconds": 985}
 {"variant": "完整模型", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2957, "mae": 0.3353, "val_mae": 0.3777, "epoch": 8, "params": 52965, "seconds": 97}
+{"variant": "完整模型", "data": "PEMS08", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0667, "mae": 0.1587, "val_mae": 0.1624, "epoch": 5, "params": 118952, "seconds": 416}
+{"variant": "完整模型", "data": "Traffic", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.4145, "mae": 0.2451, "val_mae": 0.215, "epoch": 5, "params": 1767109, "seconds": 1784}
+{"variant": "完整模型", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1459, "mae": 0.1869, "val_mae": 0.247, "epoch": 8, "params": 102212, "seconds": 160}
+{"variant": "去掉日历状态", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.303, "mae": 0.3351, "val_mae": 0.3809, "epoch": 8, "params": 48319, "seconds": 81}
+{"variant": "去掉日历状态", "data": "PEMS08", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0689, "mae": 0.1643, "val_mae": 0.1709, "epoch": 5, "params": 86468, "seconds": 289}
+{"variant": "去掉日历状态", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1476, "mae": 0.1878, "val_mae": 0.2517, "epoch": 8, "params": 95186, "seconds": 120}
+{"variant": "去掉状态交换", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.296, "mae": 0.3348, "val_mae": 0.3776, "epoch": 8, "params": 43693, "seconds": 112}
+{"variant": "去掉状态交换", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1488, "mae": 0.1909, "val_mae": 0.2498, "epoch": 8, "params": 83706, "seconds": 151}
+{"variant": "去掉响应选择", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3035, "mae": 0.3404, "val_mae": 0.3846, "epoch": 8, "params": 35585, "seconds": 97}
+{"variant": "去掉响应选择", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.148, "mae": 0.1919, "val_mae": 0.249, "epoch": 8, "params": 85008, "seconds": 134}
+{"variant": "去掉加性修正", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2956, "mae": 0.3363, "val_mae": 0.3777, "epoch": 8, "params": 52173, "seconds": 107}
+{"variant": "去掉加性修正", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1464, "mae": 0.187, "val_mae": 0.2461, "epoch": 8, "params": 101420, "seconds": 154}
+{"variant": "未来段不从窗口摘要出发", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2985, "mae": 0.3366, "val_mae": 0.378, "epoch": 8, "params": 46789, "seconds": 108}
+{"variant": "未来段不从窗口摘要出发", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1458, "mae": 0.1883, "val_mae": 0.2483, "epoch": 8, "params": 96036, "seconds": 151}
+{"variant": "只留线性骨架（无 Mamba-3）", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3368, "mae": 0.3557, "val_mae": 0.3956, "epoch": 8, "params": 19678, "seconds": 31}
+{"variant": "只留线性骨架（无 Mamba-3）", "data": "PEMS08", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0731, "mae": 0.1669, "val_mae": 0.1719, "epoch": 5, "params": 60444, "seconds": 55}
+{"variant": "只留线性骨架（无 Mamba-3）", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1547, "mae": 0.2021, "val_mae": 0.2579, "epoch": 8, "params": 68261, "seconds": 44}
+{"variant": "用 MLP 代替 Mamba-3", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2988, "mae": 0.3365, "val_mae": 0.3793, "epoch": 8, "params": 51266, "seconds": 57}
+{"variant": "用 MLP 代替 Mamba-3", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1467, "mae": 0.1887, "val_mae": 0.246, "epoch": 8, "params": 100121, "seconds": 91}
+{"variant": "Mamba-3 参数不随输入变化", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2949, "mae": 0.3349, "val_mae": 0.3779, "epoch": 8, "params": 52965, "seconds": 122}
+{"variant": "Mamba-3 参数不随输入变化", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1463, "mae": 0.1872, "val_mae": 0.2467, "epoch": 8, "params": 102212, "seconds": 166}
+{"variant": "Mamba-3 状态不旋转", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2958, "mae": 0.3358, "val_mae": 0.3771, "epoch": 8, "params": 52965, "seconds": 118}
+{"variant": "Mamba-3 状态不旋转", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1452, "mae": 0.1863, "val_mae": 0.246, "epoch": 8, "params": 102212, "seconds": 165}
+{"variant": "响应用自由权重，不用旋转模式", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2957, "mae": 0.3346, "val_mae": 0.3789, "epoch": 8, "params": 110345, "seconds": 119}
+{"variant": "响应用自由权重，不用旋转模式", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1465, "mae": 0.1869, "val_mae": 0.2465, "epoch": 8, "params": 159000, "seconds": 158}
+{"variant": "去掉选择性重置", "data": "ECL", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.1304, "mae": 0.2211, "val_mae": 0.1945, "epoch": 5, "params": 323652, "seconds": 745}
+{"variant": "去掉选择性重置", "data": "Traffic", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.4482, "mae": 0.2477, "val_mae": 0.2175, "epoch": 5, "params": 1766246, "seconds": 1413}

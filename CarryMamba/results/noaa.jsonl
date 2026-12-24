@@ -1,0 +1,54 @@
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.247, "mae": 0.3338, "val_mae": 0.4897, "epoch": 7, "params": 2314, "seconds": 3}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.2477, "mae": 0.3336, "val_mae": 0.4904, "epoch": 8, "params": 2314, "seconds": 6}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.2469, "mae": 0.3332, "val_mae": 0.4893, "epoch": 8, "params": 2314, "seconds": 7}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4939, "mae": 0.4969, "val_mae": 0.726, "epoch": 7, "params": 4618, "seconds": 4}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4893, "mae": 0.4942, "val_mae": 0.727, "epoch": 8, "params": 4618, "seconds": 6}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.4901, "mae": 0.4943, "val_mae": 0.7285, "epoch": 8, "params": 4618, "seconds": 7}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6529, "mae": 0.5955, "val_mae": 0.8733, "epoch": 7, "params": 9226, "seconds": 5}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6504, "mae": 0.5939, "val_mae": 0.8753, "epoch": 8, "params": 9226, "seconds": 7}
+{"variant": "变量之间不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.6663, "mae": 0.6027, "val_mae": 0.8716, "epoch": 5, "params": 9226, "seconds": 8}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1761, "mae": 0.2809, "val_mae": 0.4006, "epoch": 7, "params": 4728, "seconds": 7}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1777, "mae": 0.281, "val_mae": 0.4024, "epoch": 8, "params": 4728, "seconds": 5}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.1779, "mae": 0.281, "val_mae": 0.4028, "epoch": 8, "params": 4728, "seconds": 9}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4086, "mae": 0.4453, "val_mae": 0.6481, "epoch": 7, "params": 9336, "seconds": 7}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4077, "mae": 0.4468, "val_mae": 0.6487, "epoch": 6, "params": 9336, "seconds": 8}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.4109, "mae": 0.4484, "val_mae": 0.6511, "epoch": 4, "params": 9336, "seconds": 10}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6051, "mae": 0.5678, "val_mae": 0.8334, "epoch": 7, "params": 18552, "seconds": 9}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6037, "mae": 0.5665, "val_mae": 0.8357, "epoch": 8, "params": 18552, "seconds": 10}
+{"variant": "共享响应的状态交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.617, "mae": 0.5752, "val_mae": 0.833, "epoch": 5, "params": 18552, "seconds": 12}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1567, "mae": 0.2627, "val_mae": 0.3719, "epoch": 7, "params": 6736, "seconds": 7}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1577, "mae": 0.2627, "val_mae": 0.3739, "epoch": 8, "params": 6736, "seconds": 9}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.158, "mae": 0.2629, "val_mae": 0.3734, "epoch": 8, "params": 6736, "seconds": 11}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.3851, "mae": 0.4287, "val_mae": 0.6208, "epoch": 7, "params": 11344, "seconds": 9}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.3825, "mae": 0.4277, "val_mae": 0.6201, "epoch": 7, "params": 11344, "seconds": 11}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.3831, "mae": 0.4271, "val_mae": 0.623, "epoch": 8, "params": 11344, "seconds": 13}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.5913, "mae": 0.5585, "val_mae": 0.8174, "epoch": 7, "params": 20560, "seconds": 10}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.5906, "mae": 0.5576, "val_mae": 0.8202, "epoch": 8, "params": 20560, "seconds": 12}
+{"variant": "逐对传递函数（采用）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.6021, "mae": 0.5658, "val_mae": 0.8176, "epoch": 5, "params": 20560, "seconds": 15}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1945, "mae": 0.2948, "val_mae": 0.4224, "epoch": 7, "params": 32630, "seconds": 65}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1906, "mae": 0.2906, "val_mae": 0.4206, "epoch": 8, "params": 32630, "seconds": 71}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.188, "mae": 0.2889, "val_mae": 0.4208, "epoch": 8, "params": 32630, "seconds": 88}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4423, "mae": 0.4635, "val_mae": 0.6733, "epoch": 7, "params": 33816, "seconds": 73}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4428, "mae": 0.4648, "val_mae": 0.6833, "epoch": 7, "params": 33816, "seconds": 78}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.4364, "mae": 0.4619, "val_mae": 0.6834, "epoch": 8, "params": 33816, "seconds": 102}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6438, "mae": 0.5868, "val_mae": 0.8585, "epoch": 5, "params": 39204, "seconds": 79}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6427, "mae": 0.5882, "val_mae": 0.8559, "epoch": 4, "params": 39204, "seconds": 74}
+{"variant": "加 Mamba-3 主干，不交换", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.6458, "mae": 0.5891, "val_mae": 0.8513, "epoch": 5, "params": 39204, "seconds": 118}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1611, "mae": 0.2669, "val_mae": 0.3798, "epoch": 4, "params": 37052, "seconds": 71}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1631, "mae": 0.2666, "val_mae": 0.3765, "epoch": 8, "params": 37052, "seconds": 77}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.1617, "mae": 0.2678, "val_mae": 0.3797, "epoch": 4, "params": 37052, "seconds": 99}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.3943, "mae": 0.4345, "val_mae": 0.6283, "epoch": 4, "params": 40542, "seconds": 74}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4151, "mae": 0.4485, "val_mae": 0.6318, "epoch": 3, "params": 40542, "seconds": 74}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.4124, "mae": 0.4422, "val_mae": 0.6389, "epoch": 4, "params": 40542, "seconds": 117}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.6251, "mae": 0.5732, "val_mae": 0.8297, "epoch": 5, "params": 50538, "seconds": 81}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.6115, "mae": 0.5706, "val_mae": 0.8256, "epoch": 4, "params": 50538, "seconds": 71}
+{"variant": "加 Mamba-3 主干，逐对传递函数", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.6165, "mae": 0.5701, "val_mae": 0.8159, "epoch": 3, "params": 50538, "seconds": 110}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 0, "mse": 0.1842, "mae": 0.2898, "val_mae": 0.4116, "epoch": 7, "params": 1127220, "seconds": 278}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 1, "mse": 0.1932, "mae": 0.2963, "val_mae": 0.4242, "epoch": 7, "params": 1127220, "seconds": 300}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 24, "stateful": false, "seed": 2, "mse": 0.1846, "mae": 0.2899, "val_mae": 0.4106, "epoch": 5, "params": 1127220, "seconds": 298}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 0, "mse": 0.4751, "mae": 0.4787, "val_mae": 0.6849, "epoch": 4, "params": 1330620, "seconds": 247}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 1, "mse": 0.4555, "mae": 0.4682, "val_mae": 0.6695, "epoch": 5, "params": 1330620, "seconds": 337}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 48, "stateful": false, "seed": 2, "mse": 0.4787, "mae": 0.48, "val_mae": 0.6833, "epoch": 3, "params": 1330620, "seconds": 263}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.7426, "mae": 0.6229, "val_mae": 0.8981, "epoch": 3, "params": 1737420, "seconds": 301}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 1, "mse": 0.737, "mae": 0.622, "val_mae": 0.8903, "epoch": 3, "params": 1737420, "seconds": 324}
+{"variant": "OLinear（官方代码，同样的训练量）", "data": "NOAA", "pred_len": 96, "stateful": false, "seed": 2, "mse": 0.7421, "mae": 0.6201, "val_mae": 0.8942, "epoch": 7, "params": 1737420, "seconds": 434}

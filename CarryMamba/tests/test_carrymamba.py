@@ -76,6 +76,26 @@ def test_causality():
         assert not torch.equal(first[1], model(window, start)[1])
 
 
+def test_selective_reset():
+    """A series that changes its pattern after the training part is forecast from the similar days of the window; a
+    series that keeps its pattern is not disturbed.  No training involved."""
+    torch.manual_seed(0)
+    hour, weekend = torch.arange(24 * 7 * 30) % 24, torch.arange(24 * 7 * 30) // 24 % 7 >= 5
+    old = torch.where(weekend, (hour > 12).float(), ((hour > 6) & (hour < 18)).float() * 2)
+    new = torch.where(weekend, (hour < 5).float(), ((hour > 1) & (hour < 7)).float() * 6)
+    x = torch.stack([old, torch.cat([old[:3360], new[3360:]]), old], 1) + 0.2 * torch.randn(len(hour), 3)
+    error = []
+    for selective_reset in (False, True):
+        model = CarryMamba(96, 24, 3, 24, n_responses=0, correction=False, selective_reset=selective_reset)
+        model.identify(x, 3360)
+        starts = torch.arange(3360, len(x) - 120, 7)
+        window = torch.stack([x[s: s + 120] for s in starts])
+        with torch.no_grad():
+            error.append((model(window[:, :96], starts) - window[:, 96:]).square().mean((0, 1)))
+    assert error[1][1] < 0.6 * error[0][1], error                        # the series with the new pattern
+    assert error[1][0] < 1.1 * error[0][0], error                        # the series with the old pattern
+
+
 def test_delay():
     """Known propagation delays are found."""
     torch.manual_seed(0)
