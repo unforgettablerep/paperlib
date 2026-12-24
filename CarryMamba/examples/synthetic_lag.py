@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from carrymamba import CarryMamba
 
 L, H, ROOT, NOISE = 96, 48, 0.8, 0.3
-HOST = dict(calendar=False, reversion=False, n_responses=0, correction=False)
+HOST = dict(calendar=False, exchange_level=True, n_responses=0, correction=False)
 VARIANTS = {"no exchange": dict(coupled=False),
             "shared exchange": dict(),
             "pairwise transfer functions": dict(n_states=5, pair_lr=1.0),
@@ -135,9 +135,8 @@ def track(model, x, delay, leader):
     """Does the model find the current delay?  For every follower: the true delay at the forecast origins of the test
     part, the delay with the largest weight there, and the delay that the learned prior alone would choose."""
     starts, module = np.arange(int(0.8 * len(x)) - L, len(x) - L - H, 10), model.delayed
-    r = torch.stack([torch.from_numpy(x[i: i + L]) for i in starts])
-    r = (r - r.mean(1, keepdim=True)).clamp(-5, 5)
-    rho = module.correlation(module.seen(torch.from_numpy(starts + L)) if module.stateful else r)
+    z = torch.stack([torch.from_numpy(x[i: i + L]) for i in starts]).clamp(-5, 5)
+    rho = module.correlation(module.seen(torch.from_numpy(starts + L)) if module.stateful else z)
     w = (module.prior + module.match[..., None] * rho).softmax(-1)
     return dict(origin=(starts + L).tolist(), followers=[dict(
         follower=int(n), true=delay[starts + L - 1, n].tolist(), selected=w[:, n, leader[n]].argmax(-1).tolist(),

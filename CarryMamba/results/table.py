@@ -87,7 +87,7 @@ def exchange():
         cells = []
         for d in ("fixed", "drift"):
             v = part.get(d)
-            share = f"（{100 * (start[d] - v) / (start[d] - best[d]):.0f} %）" if v and d in start and d in best else ""
+            share = f"（{100 * (start[d] - v) / (start[d] - best[d]):.0f} %）".replace("-", "−") if v and d in start and d in best else ""
             cells.append(f"{v:.3f}{share}" if v else "–")
         return f"| {name} | " + " | ".join(cells) + f" | {f'{pressure:.3f}' if pressure else '–'} |"
 
@@ -95,7 +95,8 @@ def exchange():
     lines += [row("S-Mamba：" + name, part, part.get("noaa")) for name, part in place.items()]
     for name, part in synth.items():
         pressure = noaa.get(other.get(name, name), {}).get(("NOAA", 48))
-        lines.append(row(name if "最优" in name or "LIFT" in name else "**CarryMamba**：" + name, part, pressure and pressure[2] >= 3 and pressure[0]))
+        other_model = any(word in name for word in ("最优", "LIFT", "向量自回归"))
+        lines.append(row(name if other_model else "**CarryMamba**：" + name, part, pressure and (pressure[2] >= 3 or "向量自回归" in name) and pressure[0]))
     return "\n".join(lines)
 
 

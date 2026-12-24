@@ -18,7 +18,7 @@ MODEL = {
     "Traffic": dict(patch_len=24, selective_reset=True, max_scale=2.0, saturation=(0.5, 1.5), typical=True),
     "Solar": dict(n_responses=0, correction=False, n_clock=16, n_day=8, n_week=0, censored=True),
     "PEMS": dict(bounded=True, min_var=0.01, patch_len=16, n_future=2),
-    "NOAA": dict(n_responses=0, correction=False, calendar=False, n_states=5, pair_lr=1.0),
+    "NOAA": dict(n_responses=0, correction=False, calendar=False, exchange_level=True, n_states=5, pair_lr=1.0),
 }
 FIT = {
     "ETTh1": HOURLY, "ETTh2": HOURLY, "ETTm2": dict(SMALL, lr=3e-4), "Weather": dict(SMALL, batch_size=16),

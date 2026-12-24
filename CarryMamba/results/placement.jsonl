@@ -1,88 +1,88 @@
-{"variant": "不加时滞信息", "data": "drift", "seed": 0, "mse": 1.054258}
-{"variant": "不加时滞信息", "data": "drift", "seed": 1, "mse": 0.890762}
-{"variant": "不加时滞信息", "data": "drift", "seed": 2, "mse": 1.016948}
-{"variant": "不加时滞信息", "data": "drift", "seed": 3, "mse": 0.98968}
-{"variant": "不加时滞信息", "data": "drift", "seed": 4, "mse": 0.918132}
-{"variant": "不加时滞信息", "data": "fixed", "seed": 0, "mse": 0.975106}
-{"variant": "不加时滞信息", "data": "fixed", "seed": 1, "mse": 0.834267}
-{"variant": "不加时滞信息", "data": "fixed", "seed": 2, "mse": 1.046547}
-{"variant": "不加时滞信息", "data": "fixed", "seed": 3, "mse": 1.077519}
-{"variant": "不加时滞信息", "data": "fixed", "seed": 4, "mse": 0.754039}
-{"variant": "不加时滞信息", "data": "noaa", "seed": 0, "mse": 0.516751}
-{"variant": "不加时滞信息", "data": "noaa", "seed": 1, "mse": 0.507368}
-{"variant": "不加时滞信息", "data": "noaa", "seed": 2, "mse": 0.520157}
-{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 0, "mse": 1.024783}
-{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 1, "mse": 0.892098}
-{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 2, "mse": 0.874752}
-{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 3, "mse": 0.883237}
-{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 4, "mse": 0.906001}
-{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 0, "mse": 0.912077}
-{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 1, "mse": 0.734683}
-{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 2, "mse": 0.904071}
-{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 3, "mse": 0.959154}
-{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 4, "mse": 0.587341}
-{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 0, "mse": 0.500986}
-{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 1, "mse": 0.501315}
-{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 2, "mse": 0.509107}
-{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 0, "mse": 0.825597}
-{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 1, "mse": 0.797334}
-{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 2, "mse": 0.762873}
-{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 3, "mse": 0.804664}
-{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 4, "mse": 0.814777}
-{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 0, "mse": 0.84284}
-{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 1, "mse": 0.717659}
-{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 2, "mse": 0.817837}
-{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 3, "mse": 0.884654}
-{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 4, "mse": 0.555768}
-{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 0, "mse": 0.503688}
-{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 1, "mse": 0.501348}
-{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 2, "mse": 0.50929}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 0, "mse": 0.778606}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 1, "mse": 0.736804}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 2, "mse": 0.670531}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 3, "mse": 0.741153}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 4, "mse": 0.794914}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 0, "mse": 0.757707}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 1, "mse": 0.659143}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 2, "mse": 0.729547}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 3, "mse": 0.779478}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 4, "mse": 0.618727}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 0, "mse": 0.516618}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 1, "mse": 0.502255}
-{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 2, "mse": 0.506631}
-{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 0, "mse": 0.724794}
-{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 1, "mse": 0.724602}
-{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 2, "mse": 0.5856}
-{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 3, "mse": 0.66688}
-{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 4, "mse": 0.76501}
-{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 0, "mse": 0.689737}
-{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 1, "mse": 0.595555}
-{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 2, "mse": 0.651602}
-{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 3, "mse": 0.661611}
-{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 4, "mse": 0.491177}
-{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 0, "mse": 0.548127}
-{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 1, "mse": 0.498586}
-{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 2, "mse": 0.50032}
-{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 0, "mse": 0.692859}
-{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 1, "mse": 0.68554}
-{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 2, "mse": 0.588741}
-{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 3, "mse": 0.662756}
-{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 4, "mse": 0.783904}
-{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 0, "mse": 0.664196}
-{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 1, "mse": 0.583589}
-{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 2, "mse": 0.631336}
-{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 3, "mse": 0.645851}
-{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 4, "mse": 0.478661}
-{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 0, "mse": 0.518787}
-{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 1, "mse": 0.499386}
-{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 2, "mse": 0.499335}
-{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 0, "mse": 0.54729}
-{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 1, "mse": 0.675853}
-{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 2, "mse": 0.50668}
-{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 3, "mse": 0.549976}
-{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 4, "mse": 0.705368}
-{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 0, "mse": 0.683348}
-{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 1, "mse": 0.587601}
-{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 2, "mse": 0.634329}
-{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 3, "mse": 0.650846}
-{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 4, "mse": 0.488403}
+{"variant": "不加时滞信息", "data": "drift", "seed": 0, "mse": 0.968178}
+{"variant": "不加时滞信息", "data": "drift", "seed": 1, "mse": 0.837304}
+{"variant": "不加时滞信息", "data": "drift", "seed": 2, "mse": 0.920281}
+{"variant": "不加时滞信息", "data": "drift", "seed": 3, "mse": 0.924923}
+{"variant": "不加时滞信息", "data": "drift", "seed": 4, "mse": 0.770545}
+{"variant": "不加时滞信息", "data": "fixed", "seed": 0, "mse": 0.95005}
+{"variant": "不加时滞信息", "data": "fixed", "seed": 1, "mse": 0.793738}
+{"variant": "不加时滞信息", "data": "fixed", "seed": 2, "mse": 0.948591}
+{"variant": "不加时滞信息", "data": "fixed", "seed": 3, "mse": 0.948572}
+{"variant": "不加时滞信息", "data": "fixed", "seed": 4, "mse": 0.646401}
+{"variant": "不加时滞信息", "data": "noaa", "seed": 0, "mse": 0.447853}
+{"variant": "不加时滞信息", "data": "noaa", "seed": 1, "mse": 0.451248}
+{"variant": "不加时滞信息", "data": "noaa", "seed": 2, "mse": 0.432135}
+{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 0, "mse": 0.966126}
+{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 1, "mse": 0.840105}
+{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 2, "mse": 0.926515}
+{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 3, "mse": 0.816062}
+{"variant": "对照：只加变量身份嵌入", "data": "drift", "seed": 4, "mse": 0.768762}
+{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 0, "mse": 0.949881}
+{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 1, "mse": 0.721445}
+{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 2, "mse": 0.946982}
+{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 3, "mse": 0.89866}
+{"variant": "对照：只加变量身份嵌入", "data": "fixed", "seed": 4, "mse": 0.484144}
+{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 0, "mse": 0.439889}
+{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 1, "mse": 0.437889}
+{"variant": "对照：只加变量身份嵌入", "data": "noaa", "seed": 2, "mse": 0.424339}
+{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 0, "mse": 0.903906}
+{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 1, "mse": 0.836368}
+{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 2, "mse": 0.769962}
+{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 3, "mse": 0.776393}
+{"variant": "输入端，只在窗口内对齐", "data": "drift", "seed": 4, "mse": 0.76685}
+{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 0, "mse": 0.87787}
+{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 1, "mse": 0.768702}
+{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 2, "mse": 0.913438}
+{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 3, "mse": 0.947851}
+{"variant": "输入端，只在窗口内对齐", "data": "fixed", "seed": 4, "mse": 0.430242}
+{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 0, "mse": 0.421578}
+{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 1, "mse": 0.427833}
+{"variant": "输入端，只在窗口内对齐", "data": "noaa", "seed": 2, "mse": 0.424223}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 0, "mse": 0.727092}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 1, "mse": 0.686493}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 2, "mse": 0.61235}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 3, "mse": 0.679002}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "drift", "seed": 4, "mse": 0.728854}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 0, "mse": 0.694085}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 1, "mse": 0.592787}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 2, "mse": 0.688038}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 3, "mse": 0.746179}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "fixed", "seed": 4, "mse": 0.49852}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 0, "mse": 0.451043}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 1, "mse": 0.440884}
+{"variant": "Mamba 内部（调制 Δ / B / C）", "data": "noaa", "seed": 2, "mse": 0.465956}
+{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 0, "mse": 0.673041}
+{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 1, "mse": 0.647819}
+{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 2, "mse": 0.537389}
+{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 3, "mse": 0.598008}
+{"variant": "输入端，对齐后延伸进预测段", "data": "drift", "seed": 4, "mse": 0.667241}
+{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 0, "mse": 0.638775}
+{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 1, "mse": 0.525173}
+{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 2, "mse": 0.600171}
+{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 3, "mse": 0.594605}
+{"variant": "输入端，对齐后延伸进预测段", "data": "fixed", "seed": 4, "mse": 0.401494}
+{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 0, "mse": 0.415766}
+{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 1, "mse": 0.440009}
+{"variant": "输入端，对齐后延伸进预测段", "data": "noaa", "seed": 2, "mse": 0.422065}
+{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 0, "mse": 0.677364}
+{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 1, "mse": 0.6522}
+{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 2, "mse": 0.539966}
+{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 3, "mse": 0.597973}
+{"variant": "输出端，延伸进预测段", "data": "drift", "seed": 4, "mse": 0.661764}
+{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 0, "mse": 0.628431}
+{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 1, "mse": 0.51842}
+{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 2, "mse": 0.588477}
+{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 3, "mse": 0.569622}
+{"variant": "输出端，延伸进预测段", "data": "fixed", "seed": 4, "mse": 0.407743}
+{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 0, "mse": 0.463908}
+{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 1, "mse": 0.437721}
+{"variant": "输出端，延伸进预测段", "data": "noaa", "seed": 2, "mse": 0.429622}
+{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 0, "mse": 0.51083}
+{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 1, "mse": 0.628038}
+{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 2, "mse": 0.452534}
+{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 3, "mse": 0.48464}
+{"variant": "输入端，直接给出真实时滞", "data": "drift", "seed": 4, "mse": 0.603684}
+{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 0, "mse": 0.632183}
+{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 1, "mse": 0.522524}
+{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 2, "mse": 0.591233}
+{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 3, "mse": 0.590427}
+{"variant": "输入端，直接给出真实时滞", "data": "fixed", "seed": 4, "mse": 0.414589}

@@ -51,7 +51,7 @@ def main():
 
     x, _, t = data.batch(data.starts["test"][::29])
     response = torch.autograd.functional.jacobian(lambda w: model(w[None], t[:1])[0], x[0])          # [H, N, L, N]
-    share = torch.einsum("hnlj,blj->bhnj", response, x - x.mean(1, keepdim=True)).std(0)             # [H, N, N]
+    share = torch.einsum("hnlj,blj->bhnj", response, x).std(0)          # [H, N, N], with the levels: they are exchanged too
     names, hours = list(STATIONS), [h for h in (1, 3, 6, 12, 24, 36, 48, 72, 96) if h <= args.pred_len]
     print("own share / other station with the largest contribution, by forecast horizon")
     print(" " * 12 + "".join(f"{h:>4d} h{'':10s}" for h in hours))

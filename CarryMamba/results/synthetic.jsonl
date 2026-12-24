@@ -18,86 +18,96 @@
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 2, "mse": 0.578627}
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 3, "mse": 0.596508}
 {"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 4, "mse": 0.473464}
-{"variant": "变量之间不交换", "data": "drift", "seed": 0, "mse": 1.0087}
-{"variant": "变量之间不交换", "data": "drift", "seed": 1, "mse": 0.8518}
-{"variant": "变量之间不交换", "data": "drift", "seed": 2, "mse": 0.9724}
-{"variant": "变量之间不交换", "data": "drift", "seed": 3, "mse": 1.0409}
-{"variant": "变量之间不交换", "data": "drift", "seed": 4, "mse": 0.8537}
-{"variant": "变量之间不交换", "data": "fixed", "seed": 0, "mse": 1.0002}
-{"variant": "变量之间不交换", "data": "fixed", "seed": 1, "mse": 0.8615}
-{"variant": "变量之间不交换", "data": "fixed", "seed": 2, "mse": 0.9975}
-{"variant": "变量之间不交换", "data": "fixed", "seed": 3, "mse": 1.0511}
-{"variant": "变量之间不交换", "data": "fixed", "seed": 4, "mse": 0.9471}
-{"variant": "共享响应的状态交换", "data": "drift", "seed": 0, "mse": 0.7143}
-{"variant": "共享响应的状态交换", "data": "drift", "seed": 1, "mse": 0.6936}
-{"variant": "共享响应的状态交换", "data": "drift", "seed": 2, "mse": 0.6476}
-{"variant": "共享响应的状态交换", "data": "drift", "seed": 3, "mse": 0.6961}
-{"variant": "共享响应的状态交换", "data": "drift", "seed": 4, "mse": 0.7634}
-{"variant": "共享响应的状态交换", "data": "fixed", "seed": 0, "mse": 0.6684}
-{"variant": "共享响应的状态交换", "data": "fixed", "seed": 1, "mse": 0.7049}
-{"variant": "共享响应的状态交换", "data": "fixed", "seed": 2, "mse": 0.6859}
-{"variant": "共享响应的状态交换", "data": "fixed", "seed": 3, "mse": 0.7492}
-{"variant": "共享响应的状态交换", "data": "fixed", "seed": 4, "mse": 0.526}
-{"variant": "逐对传递函数", "data": "drift", "seed": 0, "mse": 0.765}
-{"variant": "逐对传递函数", "data": "drift", "seed": 1, "mse": 0.6762}
-{"variant": "逐对传递函数", "data": "drift", "seed": 2, "mse": 0.6205}
-{"variant": "逐对传递函数", "data": "drift", "seed": 3, "mse": 0.681}
-{"variant": "逐对传递函数", "data": "drift", "seed": 4, "mse": 0.747}
-{"variant": "逐对传递函数", "data": "fixed", "seed": 0, "mse": 0.5687}
-{"variant": "逐对传递函数", "data": "fixed", "seed": 1, "mse": 0.5523}
-{"variant": "逐对传递函数", "data": "fixed", "seed": 2, "mse": 0.5787}
-{"variant": "逐对传递函数", "data": "fixed", "seed": 3, "mse": 0.615}
-{"variant": "逐对传递函数", "data": "fixed", "seed": 4, "mse": 0.4478}
-{"variant": "时滞可学习但固定", "data": "drift", "seed": 0, "mse": 0.8144}
-{"variant": "时滞可学习但固定", "data": "drift", "seed": 1, "mse": 0.6988}
-{"variant": "时滞可学习但固定", "data": "drift", "seed": 2, "mse": 0.6464}
-{"variant": "时滞可学习但固定", "data": "drift", "seed": 3, "mse": 0.7339}
-{"variant": "时滞可学习但固定", "data": "drift", "seed": 4, "mse": 0.7653}
-{"variant": "时滞可学习但固定", "data": "fixed", "seed": 0, "mse": 0.508}
-{"variant": "时滞可学习但固定", "data": "fixed", "seed": 1, "mse": 0.46}
-{"variant": "时滞可学习但固定", "data": "fixed", "seed": 2, "mse": 0.4941}
-{"variant": "时滞可学习但固定", "data": "fixed", "seed": 3, "mse": 0.5357}
-{"variant": "时滞可学习但固定", "data": "fixed", "seed": 4, "mse": 0.3643}
-{"variant": "时滞由窗口选择", "data": "drift", "seed": 0, "mse": 0.4749}
-{"variant": "时滞由窗口选择", "data": "drift", "seed": 1, "mse": 0.5474}
-{"variant": "时滞由窗口选择", "data": "drift", "seed": 2, "mse": 0.4438}
-{"variant": "时滞由窗口选择", "data": "drift", "seed": 3, "mse": 0.5089}
-{"variant": "时滞由窗口选择", "data": "drift", "seed": 4, "mse": 0.6011}
-{"variant": "时滞由窗口选择", "data": "fixed", "seed": 0, "mse": 0.506}
-{"variant": "时滞由窗口选择", "data": "fixed", "seed": 1, "mse": 0.4665}
-{"variant": "时滞由窗口选择", "data": "fixed", "seed": 2, "mse": 0.5043}
-{"variant": "时滞由窗口选择", "data": "fixed", "seed": 3, "mse": 0.5395}
-{"variant": "时滞由窗口选择", "data": "fixed", "seed": 4, "mse": 0.3665}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 0, "mse": 0.4813}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 1, "mse": 0.5531}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 2, "mse": 0.4374}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 3, "mse": 0.5131}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 4, "mse": 0.6175}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 0, "mse": 0.5128}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 1, "mse": 0.4652}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 2, "mse": 0.5042}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 3, "mse": 0.5431}
-{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 4, "mse": 0.3761}
-{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 0, "mse": 0.4364}
-{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 1, "mse": 0.5406}
-{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 2, "mse": 0.4234}
-{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 3, "mse": 0.4616}
-{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 4, "mse": 0.5955}
-{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 0, "mse": 0.498}
-{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 1, "mse": 0.4633}
-{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 2, "mse": 0.4896}
-{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 3, "mse": 0.5369}
-{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 4, "mse": 0.3616}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 0, "mse": 0.4488}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 1, "mse": 0.5472}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 2, "mse": 0.4178}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 3, "mse": 0.4676}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 4, "mse": 0.6087}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 0, "mse": 0.5047}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 1, "mse": 0.4587}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 2, "mse": 0.4901}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 3, "mse": 0.5349}
-{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 4, "mse": 0.3699}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "drift", "seed": 0, "mse": 0.778919}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "drift", "seed": 1, "mse": 0.688207}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "drift", "seed": 2, "mse": 0.631228}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "drift", "seed": 3, "mse": 0.704011}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "drift", "seed": 4, "mse": 0.704395}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "fixed", "seed": 0, "mse": 0.508466}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "fixed", "seed": 1, "mse": 0.462195}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "fixed", "seed": 2, "mse": 0.511851}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "fixed", "seed": 3, "mse": 0.529685}
+{"variant": "向量自回归（所有变量的窗口，闭式岭回归）", "data": "fixed", "seed": 4, "mse": 0.346912}
+{"variant": "变量之间不交换", "data": "drift", "seed": 0, "mse": 0.9409}
+{"variant": "变量之间不交换", "data": "drift", "seed": 1, "mse": 0.8066}
+{"variant": "变量之间不交换", "data": "drift", "seed": 2, "mse": 0.896}
+{"variant": "变量之间不交换", "data": "drift", "seed": 3, "mse": 0.9196}
+{"variant": "变量之间不交换", "data": "drift", "seed": 4, "mse": 0.7298}
+{"variant": "变量之间不交换", "data": "fixed", "seed": 0, "mse": 0.9237}
+{"variant": "变量之间不交换", "data": "fixed", "seed": 1, "mse": 0.7955}
+{"variant": "变量之间不交换", "data": "fixed", "seed": 2, "mse": 0.9111}
+{"variant": "变量之间不交换", "data": "fixed", "seed": 3, "mse": 0.9287}
+{"variant": "变量之间不交换", "data": "fixed", "seed": 4, "mse": 0.7965}
+{"variant": "共享响应的状态交换", "data": "drift", "seed": 0, "mse": 0.6968}
+{"variant": "共享响应的状态交换", "data": "drift", "seed": 1, "mse": 0.6469}
+{"variant": "共享响应的状态交换", "data": "drift", "seed": 2, "mse": 0.6046}
+{"variant": "共享响应的状态交换", "data": "drift", "seed": 3, "mse": 0.6485}
+{"variant": "共享响应的状态交换", "data": "drift", "seed": 4, "mse": 0.6679}
+{"variant": "共享响应的状态交换", "data": "fixed", "seed": 0, "mse": 0.6229}
+{"variant": "共享响应的状态交换", "data": "fixed", "seed": 1, "mse": 0.5898}
+{"variant": "共享响应的状态交换", "data": "fixed", "seed": 2, "mse": 0.636}
+{"variant": "共享响应的状态交换", "data": "fixed", "seed": 3, "mse": 0.6798}
+{"variant": "共享响应的状态交换", "data": "fixed", "seed": 4, "mse": 0.4732}
+{"variant": "逐对传递函数", "data": "drift", "seed": 0, "mse": 0.7316}
+{"variant": "逐对传递函数", "data": "drift", "seed": 1, "mse": 0.6338}
+{"variant": "逐对传递函数", "data": "drift", "seed": 2, "mse": 0.5795}
+{"variant": "逐对传递函数", "data": "drift", "seed": 3, "mse": 0.6387}
+{"variant": "逐对传递函数", "data": "drift", "seed": 4, "mse": 0.6512}
+{"variant": "逐对传递函数", "data": "fixed", "seed": 0, "mse": 0.5261}
+{"variant": "逐对传递函数", "data": "fixed", "seed": 1, "mse": 0.4473}
+{"variant": "逐对传递函数", "data": "fixed", "seed": 2, "mse": 0.5291}
+{"variant": "逐对传递函数", "data": "fixed", "seed": 3, "mse": 0.5507}
+{"variant": "逐对传递函数", "data": "fixed", "seed": 4, "mse": 0.3995}
+{"variant": "时滞可学习但固定", "data": "drift", "seed": 0, "mse": 0.7636}
+{"variant": "时滞可学习但固定", "data": "drift", "seed": 1, "mse": 0.646}
+{"variant": "时滞可学习但固定", "data": "drift", "seed": 2, "mse": 0.6098}
+{"variant": "时滞可学习但固定", "data": "drift", "seed": 3, "mse": 0.6865}
+{"variant": "时滞可学习但固定", "data": "drift", "seed": 4, "mse": 0.6606}
+{"variant": "时滞可学习但固定", "data": "fixed", "seed": 0, "mse": 0.4803}
+{"variant": "时滞可学习但固定", "data": "fixed", "seed": 1, "mse": 0.4268}
+{"variant": "时滞可学习但固定", "data": "fixed", "seed": 2, "mse": 0.4557}
+{"variant": "时滞可学习但固定", "data": "fixed", "seed": 3, "mse": 0.4749}
+{"variant": "时滞可学习但固定", "data": "fixed", "seed": 4, "mse": 0.3104}
+{"variant": "时滞由窗口选择", "data": "drift", "seed": 0, "mse": 0.4411}
+{"variant": "时滞由窗口选择", "data": "drift", "seed": 1, "mse": 0.5171}
+{"variant": "时滞由窗口选择", "data": "drift", "seed": 2, "mse": 0.4192}
+{"variant": "时滞由窗口选择", "data": "drift", "seed": 3, "mse": 0.438}
+{"variant": "时滞由窗口选择", "data": "drift", "seed": 4, "mse": 0.5211}
+{"variant": "时滞由窗口选择", "data": "fixed", "seed": 0, "mse": 0.4778}
+{"variant": "时滞由窗口选择", "data": "fixed", "seed": 1, "mse": 0.4294}
+{"variant": "时滞由窗口选择", "data": "fixed", "seed": 2, "mse": 0.4585}
+{"variant": "时滞由窗口选择", "data": "fixed", "seed": 3, "mse": 0.4819}
+{"variant": "时滞由窗口选择", "data": "fixed", "seed": 4, "mse": 0.3124}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 0, "mse": 0.4404}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 1, "mse": 0.517}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 2, "mse": 0.4125}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 3, "mse": 0.4419}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "drift", "seed": 4, "mse": 0.5318}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 0, "mse": 0.4785}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 1, "mse": 0.4297}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 2, "mse": 0.4577}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 3, "mse": 0.4806}
+{"variant": "逐对传递函数 + 窗口选择时滞", "data": "fixed", "seed": 4, "mse": 0.3189}
+{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 0, "mse": 0.4162}
+{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 1, "mse": 0.5163}
+{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 2, "mse": 0.3953}
+{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 3, "mse": 0.4224}
+{"variant": "选择时滞，互相关不清零 †", "data": "drift", "seed": 4, "mse": 0.5216}
+{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 0, "mse": 0.4802}
+{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 1, "mse": 0.4311}
+{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 2, "mse": 0.46}
+{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 3, "mse": 0.4782}
+{"variant": "选择时滞，互相关不清零 †", "data": "fixed", "seed": 4, "mse": 0.3108}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 0, "mse": 0.4176}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 1, "mse": 0.5156}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 2, "mse": 0.3921}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 3, "mse": 0.4295}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "drift", "seed": 4, "mse": 0.5265}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 0, "mse": 0.4787}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 1, "mse": 0.4293}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 2, "mse": 0.4589}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 3, "mse": 0.4804}
+{"variant": "逐对传递函数 + 选择时滞，互相关不清零 †", "data": "fixed", "seed": 4, "mse": 0.3188}
 {"variant": "最优预测（已知真实过程）", "data": "drift", "seed": 0, "mse": 0.3178}
 {"variant": "最优预测（已知真实过程）", "data": "drift", "seed": 1, "mse": 0.4702}
 {"variant": "最优预测（已知真实过程）", "data": "drift", "seed": 2, "mse": 0.3157}

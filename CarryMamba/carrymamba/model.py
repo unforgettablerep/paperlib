@@ -415,6 +415,8 @@ class CarryMamba(nn.Module):
                   older than the window)
     selective_reset  the window may replace the seasonal state (needs a calendar and two days in the window)
     reversion     the level innovation decays towards the level of the carried state
+    exchange_level  the level innovation is part of the state that leaders write into their followers, and its decay
+                  starts from a closed-form estimate (for series whose levels are stationary; needs reversion)
     typical       the calendar state is the median week instead of the average week (series with rare large events)
     saturation    () or levels c: input gate, the responses also see the innovation cut at c times its mean size, so a
                   single spike has limited influence (a robust Kalman filter)
@@ -437,9 +439,9 @@ class CarryMamba(nn.Module):
     """
 
     def __init__(self, seq_len, pred_len, n_vars, day_len, calendar=True, stateful=False,
-                 seasons=((1, 3), (1, 10), (7, 3)), selective_reset=False, reversion=True, typical=False,
-                 saturation=(), max_scale=None, min_var=1e-5, selector="mamba", n_responses=8, modal=True,
-                 level_input=True, correction=True, summary=True, bounded=False, n_clock=0, coupled=True, n_states=0,
+                 seasons=((1, 3), (1, 10), (7, 3)), selective_reset=False, reversion=True, exchange_level=False,
+                 typical=False, saturation=(), max_scale=None, min_var=1e-5, selector="mamba", n_responses=8,
+                 modal=True, level_input=True, correction=True, summary=True, bounded=False, n_clock=0, coupled=True, n_states=0,
                  n_modes=4, pair_lr=0.2, max_lag=0, lag_memory=48, rank=0, censored=False, n_day=4, n_week=2,
                  n_harmonics=84, d_model=32, d_state=8, expand=1, n_layers=1, patch_len=12, n_future=4, dropout=0.0,
                  n_groups=0, mode="full"):
@@ -447,6 +449,7 @@ class CarryMamba(nn.Module):
         self.seq_len, self.pred_len, self.day_len = seq_len, pred_len, day_len
         self.bounded, self.min_var, self.censored, self.rank = bounded, min_var, censored, rank
         self.typical, self.saturation, self.max_scale = typical, saturation, max_scale
+        self.exchange_level = exchange_level and reversion
         self.calendar = CalendarState(n_vars, 7 * day_len, n_harmonics) if calendar else None
         self.season = None
         if calendar and stateful:
@@ -497,7 +500,8 @@ class CarryMamba(nn.Module):
     @torch.no_grad()
     def identify(self, x, n_train, clock=None, max_lag=12, n_windows=2000):
         """Closed-form start values from the training part x[:n_train] of the series x [T, N]: calendar state, observer
-        gain, resting level, and the delay of every pair of variates.  clock [T]: time steps since the first row."""
+        gain, resting level, decay of the level, and the delay of every pair of variates.
+        clock [T]: time steps since the first row."""
         clock = torch.arange(len(x)) if clock is None else clock
         train, clock_train = x[:n_train], clock[:n_train]
         if self.censored:                                                # more than 2 % of the time at the minimum
@@ -513,6 +517,8 @@ class CarryMamba(nn.Module):
             self.season.identify(self._innovation(train, clock_train), clock[origins] + self.seq_len, self.pred_len)
         if self.calendar is not None:
             self.shrink.copy_(self._observer_gain(train, clock_train, n_windows))
+        if self.exchange_level:
+            self.decay.copy_(self._level_decay(train, clock_train, n_windows))
         if self.delayed is not None:
             self.delayed.identify(train if self.calendar is None else train - self.calendar(clock_train), self.seq_len)
         if isinstance(self.trunk, MambaTrunk) and self.trunk.blocks[0].couple.n_groups:
@@ -562,6 +568,21 @@ class CarryMamba(nn.Module):
         lam = (power.mean(0) + 1e-6) * (1 - k) / k / 0.2
         return torch.where(lam > 20, lam, torch.log(torch.expm1(lam.clamp(1e-3, 20))))
 
+    def _level_decay(self, x, clock, n_windows):
+        """Rate of the decay exp(-rate h / L) that is closest to the regression of the innovation h steps after a window
+        on its level in the window."""
+        size, load, power = self.seq_len + self.pred_len, 0, 0
+        for start in torch.linspace(0, len(x) - size, n_windows).long().split(100):
+            steps = torch.arange(size)
+            d = x[start[:, None] + steps]
+            if self.calendar is not None:
+                d = d - self.carried(clock[start][:, None] + steps)
+            level = d[:, :self.seq_len].mean(1, keepdim=True)
+            load, power = load + (level * d[:, self.seq_len:]).sum(0), power + level.square().sum((0, 1))
+        rate = torch.cat([torch.zeros(1), torch.logspace(-2, 3, 501)])
+        curves = torch.exp(-rate[:, None] * self.steps[:, 0])                                # [rates, H]
+        return rate[(curves[:, :, None] - load / power).square().sum(1).argmin(0)]
+
     # ------------------------------------------------------------------------------------------------------- forecast
     def select(self, a, e):
         """sum_p a_p V_p e with the choice a [B, N, segments, P], the responses V_p and their input e [B, E, N].
@@ -598,15 +619,23 @@ class CarryMamba(nn.Module):
             if self.reset is not None:
                 m = m + self.reset(x - m[:, :size], m)
             r, y = x - m[:, :size], y + m[:, size:]
+        z = r.clamp(-5, 5)                                               # what the variates exchange, and
+        ahead = self.response @ z if self.delayed is not None else None  # its own free response
         if self.decay is not None:
-            y = y + level * (torch.exp(-self.decay * self.steps) - 1)
+            keep = torch.exp(-self.decay * self.steps)
+            y = y + level * (keep - 1)
+            if self.exchange_level:
+                z = (r + level).clamp(-5, 5)
+                ahead = ahead + level * keep if ahead is not None else None
 
         if self.exchange is not None:
-            y = y + self.exchange(r.clamp(-5, 5))
+            y = y + self.exchange(z)
         if self.delayed is not None:                                     # the own responses continue only what the
-            z = r.clamp(-5, 5)                                           # leaders do not explain
-            led = self.delayed(z, self.response @ z, t0 + size)
+            led = self.delayed(z, ahead, t0 + size)                      # leaders do not explain
             y, r = y + led[:, size:], r - led[:, :size]
+            if self.exchange_level:                                      # the rest has a level of its own
+                rest = r.mean(1, keepdim=True)
+                y, r, level = y + rest * keep, r - rest, level + rest
         y = y + self.response @ r
         gated = []
         if self.saturation:

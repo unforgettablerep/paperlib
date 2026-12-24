@@ -138,6 +138,25 @@ def test_selective_delay():
     assert (forecast - x[32:, 96:144, 1])[known].square().mean() < 0.1 * x[32:, 96:144, 1][known].square().mean()
 
 
+def test_level():
+    """With exchange_level the level of a leader reaches its followers, and levels that die out are known to do so before
+    any training."""
+    torch.manual_seed(0)
+    x = torch.randn(4000, 3)
+    for t in range(1, 4000):
+        x[t] += torch.tensor([0.0, 0.9, 0.99]) * x[t - 1]
+    x = x / x.std(0)
+    window, start = x[None, 1000:1096], torch.tensor([1000])
+    shifted = window + torch.tensor([0.0, 1.0, 0.0])
+    host = dict(calendar=False, n_responses=0, correction=False, n_states=5)
+    for exchange_level in (False, True):
+        model = CarryMamba(96, 48, 3, 24, exchange_level=exchange_level, **host).identify(x, 3000)
+        with torch.no_grad():
+            model.exchange.output += 0.1
+        assert torch.allclose(model(window, start)[..., 0], model(shifted, start)[..., 0], atol=1e-5) != exchange_level
+    assert model.decay[0] > model.decay[1] > model.decay[2] > 0
+
+
 def test_backends():
     """The whole model gives the same forecast with and without the C++ kernel."""
     if mamba3.KERNEL is None:
