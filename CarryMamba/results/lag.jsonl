@@ -1,0 +1,7 @@
+{"variant": "时滞由窗口选择", "data": "ETTh1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.3799, "mae": 0.3857, "val_mae": 0.5349, "epoch": 6, "params": 49466, "seconds": 45}
+{"variant": "时滞由窗口选择", "data": "ETTm1", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.2968, "mae": 0.337, "val_mae": 0.3778, "epoch": 8, "params": 54288, "seconds": 176}
+{"variant": "时滞由窗口选择", "data": "Weather", "pred_len": 96, "stateful": false, "seed": 0, "mse": 0.146, "mae": 0.1869, "val_mae": 0.2465, "epoch": 8, "params": 119411, "seconds": 376}
+{"variant": "时滞由窗口选择，每个变量只取 8 个领先变量", "data": "PEMS08", "pred_len": 12, "stateful": false, "seed": 0, "mse": 0.0684, "mae": 0.1582, "val_mae": 0.1621, "epoch": 5, "params": 131192, "seconds": 1131}
+{"variant": "选择时滞，互相关不清零", "data": "ETTh1", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.3637, "mae": 0.3851, "val_mae": 0.5391, "epoch": 6, "params": 54133, "seconds": 66}
+{"variant": "选择时滞，互相关不清零", "data": "ETTm1", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.2787, "mae": 0.3256, "val_mae": 0.3683, "epoch": 8, "params": 54309, "seconds": 200}
+{"variant": "选择时滞，互相关不清零", "data": "Weather", "pred_len": 96, "stateful": true, "seed": 0, "mse": 0.1406, "mae": 0.1815, "val_mae": 0.2406, "epoch": 7, "params": 119474, "seconds": 428}

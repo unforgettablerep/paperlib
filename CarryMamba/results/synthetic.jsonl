@@ -1,23 +1,23 @@
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 0, "mse": 0.9766}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 1, "mse": 0.7801}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 2, "mse": 0.9168}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 3, "mse": 0.9624}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 4, "mse": 0.8162}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 0, "mse": 0.9379}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 1, "mse": 0.7651}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 2, "mse": 0.8796}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 3, "mse": 0.9676}
-{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 4, "mse": 0.8874}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 0, "mse": 0.4836}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 1, "mse": 0.6119}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 2, "mse": 0.4775}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 3, "mse": 0.5191}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 4, "mse": 0.648}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 0, "mse": 0.5658}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 1, "mse": 0.5259}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 2, "mse": 0.5786}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 3, "mse": 0.5965}
-{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 4, "mse": 0.4735}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 0, "mse": 0.976607}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 1, "mse": 0.780148}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 2, "mse": 0.916814}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 3, "mse": 0.96239}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "drift", "seed": 4, "mse": 0.816217}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 0, "mse": 0.937947}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 1, "mse": 0.765063}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 2, "mse": 0.879566}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 3, "mse": 0.967564}
+{"variant": "LIFT（官方 LightMTS），只看窗口", "data": "fixed", "seed": 4, "mse": 0.88741}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 0, "mse": 0.483559}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 1, "mse": 0.61191}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 2, "mse": 0.477471}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 3, "mse": 0.519097}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "drift", "seed": 4, "mse": 0.647967}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 0, "mse": 0.565835}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 1, "mse": 0.525852}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 2, "mse": 0.578627}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 3, "mse": 0.596508}
+{"variant": "LIFT（官方 LightMTS），用到更早的历史 †", "data": "fixed", "seed": 4, "mse": 0.473464}
 {"variant": "变量之间不交换", "data": "drift", "seed": 0, "mse": 1.0087}
 {"variant": "变量之间不交换", "data": "drift", "seed": 1, "mse": 0.8518}
 {"variant": "变量之间不交换", "data": "drift", "seed": 2, "mse": 0.9724}
