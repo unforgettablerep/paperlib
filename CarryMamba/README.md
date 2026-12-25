@@ -1,5 +1,10 @@
 # CarryMamba
 
+> **本目录是早期版本，不再更新，已由 [T-Mamba](https://github.com/unforgettablerep/t-mamba) 取代。**
+> 这里的 CarryMamba 在不同数据集上使用不同的开关和学习率，还有一种跨窗口不清零的协议，不符合“所有数据集同一套配置”的要求。
+> T-Mamba 对所有数据集使用同一个模型、同一套超参数和同一条训练命令，结果以那个仓库和[论文草稿](https://github.com/unforgettablerep/t-mamba-paper)为准。
+> 下面的内容只作为开发记录保留；其中“时间滞后加在哪里”的位置对比仍被论文引用。
+
 从 Mamba 的状态空间特性推导出来的多变量时序预测模型，时间滞后（领先–跟随）关系直接作用在状态上。
 论文草稿（ICML 模板）在 [t-mamba-paper](https://github.com/unforgettablerep/t-mamba-paper) 仓库。代码可以独立训练，也可以接入 `main.zip` 里的 M2Patch 框架。所有数字都在 4 核 CPU 上得到。
 
